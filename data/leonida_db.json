@@ -12,63 +12,63 @@
       "titulo": "Vice Regal",
       "categoria_id": "mision",
       "zona": "Washington Beach, Vice Beach",
-      "coordenadas": { "x": 71.4, "y": 53.0 },
+      "coordenadas": { "x": 71.2, "y": 53.6 },
       "imagen": "assets/mapa-leonida.jpg",
       "condiciones": {
         "horario": "Según registro del mapa",
         "clima": "Variable",
         "requisito_previo": "hotel"
       },
-      "descripcion": "Vice Regal es un punto catalogado en Washington Beach, Vice Beach dentro de la categoría hotel. En el mundo real se relaciona con The Ritz-Carlton Bal Harbour, 10295 Collins Ave, Bal Harbour, FL 33154, USA."
+      "descripcion": "Vice Regal es un punto catalogado en Washington Beach, Vice Beach dentro de la categoría hotel. Referencia real: The Ritz-Carlton Bal Harbour, 10295 Collins Ave, Bal Harbour, FL 33154, USA."
     },
     {
       "id": "NODE-002-L2",
       "titulo": "Akoya Condominium",
       "categoria_id": "mision",
       "zona": "Washington Beach, Vice Beach",
-      "coordenadas": { "x": 71.7, "y": 53.8 },
+      "coordenadas": { "x": 70.6, "y": 54.3 },
       "imagen": "assets/mapa-leonida.jpg",
       "condiciones": {
         "horario": "Según registro del mapa",
         "clima": "Variable",
         "requisito_previo": "residential"
       },
-      "descripcion": "Punto residencial registrado en Washington Beach, Vice Beach bajo la categoría home. Referencia en el mundo real: Akoya Condominium, 6365 Collins Ave, Miami Beach, FL 33141, USA."
+      "descripcion": "Punto residencial registrado en Washington Beach, Vice Beach bajo la categoría home. Referencia real: Akoya Condominium, 6365 Collins Ave, Miami Beach, FL 33141, USA."
     },
     {
       "id": "NODE-003-L3",
       "titulo": "Sherry Frontenac Oceanfront Hotel",
       "categoria_id": "mision",
       "zona": "Washington Beach, Vice Beach",
-      "coordenadas": { "x": 71.9, "y": 54.4 },
+      "coordenadas": { "x": 71.5, "y": 55.0 },
       "imagen": "assets/mapa-leonida.jpg",
       "condiciones": {
         "horario": "Según registro del mapa",
         "clima": "Variable",
         "requisito_previo": "hotel"
       },
-      "descripcion": "Ubicación de tipo hotel en Washington Beach, Vice Beach. Referencia en el mundo real: Sherry Frontenac Oceanfront Hotel, 6565 Collins Ave, Miami Beach, FL 33141, USA."
+      "descripcion": "Ubicación de tipo hotel en Washington Beach, Vice Beach. Referencia real: Sherry Frontenac Oceanfront Hotel, 6565 Collins Ave, Miami Beach, FL 33141, USA."
     },
     {
       "id": "NODE-004-L4",
       "titulo": "Jade Ocean Condos",
       "categoria_id": "mision",
       "zona": "Washington Beach, Vice Beach",
-      "coordenadas": { "x": 72.2, "y": 55.1 },
+      "coordenadas": { "x": 70.8, "y": 55.7 },
       "imagen": "assets/mapa-leonida.jpg",
       "condiciones": {
         "horario": "Según registro del mapa",
         "clima": "Variable",
         "requisito_previo": "enterable"
       },
-      "descripcion": "Punto en Washington Beach, Vice Beach catalogado como home, con etiquetas de accesibilidad y vivienda. Referencia real: Jade Ocean Condos, 17121 Collins Ave, Sunny Isles Beach, FL 33160, USA."
+      "descripcion": "Punto catalogado como home en Washington Beach, Vice Beach. Referencia real: Jade Ocean Condos, 17121 Collins Ave, Sunny Isles Beach, FL 33160, USA."
     },
     {
       "id": "NODE-005-L13",
       "titulo": "Albany Hotel",
       "categoria_id": "mision",
       "zona": "Washington Beach, Vice Beach",
-      "coordenadas": { "x": 72.5, "y": 55.9 },
+      "coordenadas": { "x": 71.7, "y": 56.4 },
       "imagen": "assets/mapa-leonida.jpg",
       "condiciones": {
         "horario": "Según registro del mapa",
@@ -82,21 +82,21 @@
       "titulo": "Y Vice City",
       "categoria_id": "mision",
       "zona": "Washington Beach, Vice Beach",
-      "coordenadas": { "x": 72.8, "y": 56.7 },
+      "coordenadas": { "x": 71.0, "y": 57.1 },
       "imagen": "assets/mapa-leonida.jpg",
       "condiciones": {
         "horario": "Según registro del mapa",
         "clima": "Variable",
         "requisito_previo": "safehouse"
       },
-      "descripcion": "Y Vice City es un punto destacado en Washington Beach, Vice Beach. Referencia en el mundo real: W South Beach, 2201 Collins Ave, Miami Beach, FL 33139, USA."
+      "descripcion": "Y Vice City es un punto destacado en Washington Beach, Vice Beach. Referencia real: W South Beach, 2201 Collins Ave, Miami Beach, FL 33139, USA."
     },
     {
       "id": "NODE-007-L17",
       "titulo": "Crystal",
       "categoria_id": "mision",
       "zona": "Ocean Beach, Vice Beach",
-      "coordenadas": { "x": 73.0, "y": 57.5 },
+      "coordenadas": { "x": 71.8, "y": 57.8 },
       "imagen": "assets/mapa-leonida.jpg",
       "condiciones": {
         "horario": "Según registro del mapa",
@@ -110,7 +110,7 @@
       "titulo": "Sachem",
       "categoria_id": "mision",
       "zona": "Ocean Beach, Vice Beach",
-      "coordenadas": { "x": 73.2, "y": 58.3 },
+      "coordenadas": { "x": 71.1, "y": 58.5 },
       "imagen": "assets/mapa-leonida.jpg",
       "condiciones": {
         "horario": "Según registro del mapa",
@@ -124,7 +124,7 @@
       "titulo": "The Atoll",
       "categoria_id": "mision",
       "zona": "Ocean Beach, Vice Beach",
-      "coordenadas": { "x": 73.4, "y": 59.1 },
+      "coordenadas": { "x": 71.9, "y": 59.2 },
       "imagen": "assets/mapa-leonida.jpg",
       "condiciones": {
         "horario": "Según registro del mapa",
@@ -138,7 +138,7 @@
       "titulo": "Bayfront Heights",
       "categoria_id": "mision",
       "zona": "Ocean Beach, Vice Beach",
-      "coordenadas": { "x": 73.6, "y": 59.9 },
+      "coordenadas": { "x": 71.2, "y": 59.9 },
       "imagen": "assets/mapa-leonida.jpg",
       "condiciones": {
         "horario": "Según registro del mapa",
@@ -152,7 +152,7 @@
       "titulo": "Dominion Hotel",
       "categoria_id": "mision",
       "zona": "Shore Dr, Ocean Beach, Vice Beach",
-      "coordenadas": { "x": 73.7, "y": 60.8 },
+      "coordenadas": { "x": 72.0, "y": 60.6 },
       "imagen": "assets/mapa-leonida.jpg",
       "condiciones": {
         "horario": "Según registro del mapa",
@@ -166,7 +166,7 @@
       "titulo": "Ocean View Hotel",
       "categoria_id": "mision",
       "zona": "Shore Dr, Ocean Beach, Vice Beach",
-      "coordenadas": { "x": 73.8, "y": 61.7 },
+      "coordenadas": { "x": 71.3, "y": 61.3 },
       "imagen": "assets/mapa-leonida.jpg",
       "condiciones": {
         "horario": "Según registro del mapa",
@@ -180,7 +180,7 @@
       "titulo": "Bobby Hurricane's",
       "categoria_id": "coleccionable",
       "zona": "Shore Dr, Ocean Beach, Vice Beach",
-      "coordenadas": { "x": 73.8, "y": 62.6 },
+      "coordenadas": { "x": 71.8, "y": 62.1 },
       "imagen": "assets/mapa-leonida.jpg",
       "condiciones": {
         "horario": "Según registro del mapa",
@@ -194,7 +194,7 @@
       "titulo": "Vice Museum of Art",
       "categoria_id": "easter-egg",
       "zona": "Ocean Beach, Vice Beach",
-      "coordenadas": { "x": 70.6, "y": 58.6 },
+      "coordenadas": { "x": 70.5, "y": 57.6 },
       "imagen": "assets/mapa-leonida.jpg",
       "condiciones": {
         "horario": "Según registro del mapa",
@@ -208,7 +208,7 @@
       "titulo": "Firefly Plaza",
       "categoria_id": "easter-egg",
       "zona": "Vice Beach",
-      "coordenadas": { "x": 70.2, "y": 57.2 },
+      "coordenadas": { "x": 70.4, "y": 55.2 },
       "imagen": "assets/mapa-leonida.jpg",
       "condiciones": {
         "horario": "Según registro del mapa",
@@ -236,7 +236,7 @@
       "titulo": "Pelican Harbor Marina",
       "categoria_id": "easter-egg",
       "zona": "Vice Beach",
-      "coordenadas": { "x": 69.2, "y": 54.8 },
+      "coordenadas": { "x": 70.3, "y": 53.0 },
       "imagen": "assets/mapa-leonida.jpg",
       "condiciones": {
         "horario": "Según registro del mapa",
@@ -250,7 +250,7 @@
       "titulo": "Vice Beach Welcome Mural",
       "categoria_id": "easter-egg",
       "zona": "Vice Beach",
-      "coordenadas": { "x": 69.8, "y": 53.6 },
+      "coordenadas": { "x": 70.7, "y": 56.3 },
       "imagen": "assets/mapa-leonida.jpg",
       "condiciones": {
         "horario": "Según registro del mapa",
