@@ -1,251 +1,263 @@
 {
   "categorias": [
     { "id": "easter-egg", "nombre": "Easter Eggs", "color": "#ff2a85", "icono": "🥚" },
-    { "id": "mision", "nombre": "Guía de Misiones", "color": "#00f0ff", "icono": "🎯" },
-    { "id": "evento", "nombre": "Eventos Aleatorios", "color": "#ffaa00", "icono": "⚡" },
-    { "id": "coleccionable", "nombre": "Objetos Ocultos", "color": "#a855f7", "icono": "💎" },
-    { "id": "mecanica", "nombre": "Mecánicas", "color": "#10b981", "icono": "⚙️" }
+    { "id": "mision", "nombre": "Puntos Clave", "color": "#00d8ff", "icono": "🎯" },
+    { "id": "evento", "nombre": "Zonas y Locales", "color": "#ffaa00", "icono": "⚡" },
+    { "id": "coleccionable", "nombre": "Comercios y Extras", "color": "#a855f7", "icono": "💎" },
+    { "id": "mecanica", "nombre": "Accesos y Servicios", "color": "#10b981", "icono": "⚙️" }
   ],
   "nodos": [
     {
-      "id": "NODE-001",
-      "titulo": "Paseo marítimo de Vice Beach",
-      "categoria_id": "easter-egg",
-      "zona": "Vice City • Costa Este",
-      "coordenadas": { "x": 76.4, "y": 62.8 },
-      "imagen": "assets/mapa-leonida.jpg",
-      "condiciones": {
-        "horario": "Atardecer y noche",
-        "clima": "Despejado o brisa marina",
-        "requisito_previo": "Acceso libre a Vice City"
-      },
-      "descripcion_corta": "Punto icónico frente al malecón y las luces de neón para explorar referencias visuales y encuentros iniciales.",
-      "guia_paso_a_paso": [
-        "Recorre el frente costero de Vice Beach cerca de las zonas de ocio y hoteles.",
-        "Observa carteles, fachadas y transeúntes a pie para registrar detalles o eventos cercanos."
-      ],
-      "recompensa": "Registro de exploración + clip de referencia",
-      "short_url": "https://www.youtube.com/@GTAVIWorld_es"
-    },
-    {
-      "id": "NODE-002",
-      "titulo": "Puentes y cayos de Leonida Keys",
+      "id": "NODE-001-L1",
+      "titulo": "Vice Regal",
       "categoria_id": "mision",
-      "zona": "Leonida Keys • Sur",
-      "coordenadas": { "x": 64.2, "y": 86.5 },
+      "zona": "Washington Beach, Vice Beach",
+      "coordenadas": { "x": 88.2, "y": 12.6 },
       "imagen": "assets/mapa-leonida.jpg",
       "condiciones": {
-        "horario": "Cualquier hora",
-        "clima": "Cualquiera",
-        "requisito_previo": "Vehículo terrestre o marítimo"
+        "horario": "Según registro del mapa",
+        "clima": "Variable",
+        "requisito_previo": "hotel"
       },
-      "descripcion_corta": "Corredor de islas y puentes al sur del estado, ideal para rutas de alta velocidad, persecuciones y travesías costeras.",
-      "guia_paso_a_paso": [
-        "Toma la vía principal hacia el sur atravesando los cayos conectados por puentes.",
-        "Revisa muelles secundarios y calas apartadas para rutas alternativas de escape."
-      ],
-      "recompensa": "Ruta estratégica sur + puntos de extracción",
-      "short_url": "https://www.youtube.com/@GTAVIWorld_es"
+      "descripcion": "Vice Regal es un punto catalogado en Washington Beach, Vice Beach dentro de la categoría hotel. En el mundo real se relaciona con The Ritz-Carlton Bal Harbour, 10295 Collins Ave, Bal Harbour, FL 33154, USA."
     },
     {
-      "id": "NODE-003",
-      "titulo": "Humedales y pantanos de Grassrivers",
-      "categoria_id": "evento",
-      "zona": "Grassrivers • Interior Sur",
-      "coordenadas": { "x": 45.8, "y": 66.0 },
-      "imagen": "assets/mapa-leonida.jpg",
-      "condiciones": {
-        "horario": "Madrugada o niebla",
-        "clima": "Niebla o lluvia ligera",
-        "requisito_previo": "Precaución con fauna local"
-      },
-      "descripcion_corta": "Zona pantanosa extensa con canales estrechos, hidrodeslizadores y encuentros impredecibles fuera de la ciudad.",
-      "guia_paso_a_paso": [
-        "Adéntrate en los canales de Grassrivers evitando encallar en bancos poco profundos.",
-        "Mantente atento a señales sonoras, campamentos aislados o encuentros aleatorios en la orilla."
-      ],
-      "recompensa": "Encuentro aleatorio + zona de sigilo",
-      "short_url": "https://www.youtube.com/@GTAVIWorld_es"
-    },
-    {
-      "id": "NODE-004",
-      "titulo": "Terminales y muelles de Port Gellhorn",
+      "id": "NODE-002-L2",
+      "titulo": "Akoya Condominium",
       "categoria_id": "mision",
-      "zona": "Port Gellhorn • Costa Oeste",
-      "coordenadas": { "x": 26.5, "y": 58.4 },
+      "zona": "Washington Beach, Vice Beach",
+      "coordenadas": { "x": 89.9, "y": 17.4 },
       "imagen": "assets/mapa-leonida.jpg",
       "condiciones": {
-        "horario": "Nocturno recomendado",
-        "clima": "Cualquiera",
-        "requisito_previo": "Ruta de entrada y salida definida"
+        "horario": "Según registro del mapa",
+        "clima": "Variable",
+        "requisito_previo": "residential"
       },
-      "descripcion_corta": "Entorno portuario e industrial en la costa oeste con almacenes, contenedores y accesos clave para operaciones.",
-      "guia_paso_a_paso": [
-        "Reconoce los accesos perimetrales y puntos elevados alrededor del puerto antes de actuar.",
-        "Identifica rutas rápidas hacia carreteras secundarias para perder visibilidad."
-      ],
-      "recompensa": "Planificación de golpe / ruta oeste",
-      "short_url": "https://www.youtube.com/@GTAVIWorld_es"
+      "descripcion": "Punto residencial registrado en Washington Beach, Vice Beach bajo la categoría home. Referencia en el mundo real: Akoya Condominium, 6365 Collins Ave, Miami Beach, FL 33141, USA."
     },
     {
-      "id": "NODE-005",
-      "titulo": "Complejo industrial de Ambrosia",
-      "categoria_id": "mecanica",
-      "zona": "Ambrosia • Centro-Norte",
-      "coordenadas": { "x": 47.0, "y": 38.2 },
+      "id": "NODE-003-L3",
+      "titulo": "Sherry Frontenac Oceanfront Hotel",
+      "categoria_id": "mision",
+      "zona": "Washington Beach, Vice Beach",
+      "coordenadas": { "x": 91.0, "y": 19.3 },
       "imagen": "assets/mapa-leonida.jpg",
       "condiciones": {
-        "horario": "Diurno o nocturno",
-        "clima": "Cualquiera",
-        "requisito_previo": "Ninguno"
+        "horario": "Según registro del mapa",
+        "clima": "Variable",
+        "requisito_previo": "hotel"
       },
-      "descripcion_corta": "Área industrial y de carga útil para probar manejo de vehículos pesados, coberturas y dinámicas del entorno.",
-      "guia_paso_a_paso": [
-        "Recorre los patios de maniobras y zonas de carga para ubicar coberturas y rampas.",
-        "Comprueba tiempos de respuesta y rutas de conexión con autopistas cercanas."
-      ],
-      "recompensa": "Pruebas de conducción y cobertura",
-      "short_url": "https://www.youtube.com/@GTAVIWorld_es"
+      "descripcion": "Ubicación de tipo hotel en Washington Beach, Vice Beach. Referencia en el mundo real: Sherry Frontenac Oceanfront Hotel, 6565 Collins Ave, Miami Beach, FL 33141, USA."
     },
     {
-      "id": "NODE-006",
-      "titulo": "Mirador y senderos de Mount Kalaga",
+      "id": "NODE-004-L4",
+      "titulo": "Jade Ocean Condos",
+      "categoria_id": "mision",
+      "zona": "Washington Beach, Vice Beach",
+      "coordenadas": { "x": 92.7, "y": 20.8 },
+      "imagen": "assets/mapa-leonida.jpg",
+      "condiciones": {
+        "horario": "Según registro del mapa",
+        "clima": "Variable",
+        "requisito_previo": "enterable"
+      },
+      "descripcion": "Punto en Washington Beach, Vice Beach catalogado como home, con etiquetas de accesibilidad y vivienda. Referencia real: Jade Ocean Condos, 17121 Collins Ave, Sunny Isles Beach, FL 33160, USA."
+    },
+    {
+      "id": "NODE-005-L13",
+      "titulo": "Albany Hotel",
+      "categoria_id": "mision",
+      "zona": "Washington Beach, Vice Beach",
+      "coordenadas": { "x": 99.8, "y": 40.4 },
+      "imagen": "assets/mapa-leonida.jpg",
+      "condiciones": {
+        "horario": "Según registro del mapa",
+        "clima": "Variable",
+        "requisito_previo": "hotel"
+      },
+      "descripcion": "Albany Hotel aparece ubicado en Washington Beach, Vice Beach dentro de la categoría hotel. Referencia real: Cadillac Hotel & Beach Club, 3925 Collins Ave, Miami Beach, FL 33140, USA."
+    },
+    {
+      "id": "NODE-006-L16",
+      "titulo": "Y Vice City",
+      "categoria_id": "mision",
+      "zona": "Washington Beach, Vice Beach",
+      "coordenadas": { "x": 99.6, "y": 46.8 },
+      "imagen": "assets/mapa-leonida.jpg",
+      "condiciones": {
+        "horario": "Según registro del mapa",
+        "clima": "Variable",
+        "requisito_previo": "safehouse"
+      },
+      "descripcion": "Y Vice City es un punto destacado en Washington Beach, Vice Beach. Referencia en el mundo real: W South Beach, 2201 Collins Ave, Miami Beach, FL 33139, USA."
+    },
+    {
+      "id": "NODE-007-L17",
+      "titulo": "Crystal",
+      "categoria_id": "mision",
+      "zona": "Ocean Beach, Vice Beach",
+      "coordenadas": { "x": 100.0, "y": 53.3 },
+      "imagen": "assets/mapa-leonida.jpg",
+      "condiciones": {
+        "horario": "Según registro del mapa",
+        "clima": "Variable",
+        "requisito_previo": "hotel"
+      },
+      "descripcion": "Crystal se encuentra en Ocean Beach, Vice Beach dentro de la categoría hotel. Referencia real: The Ritz-Carlton South Beach, 1 Lincoln Rd, Miami Beach, FL 33139, USA."
+    },
+    {
+      "id": "NODE-008-L18",
+      "titulo": "Sachem",
+      "categoria_id": "mision",
+      "zona": "Ocean Beach, Vice Beach",
+      "coordenadas": { "x": 99.4, "y": 55.5 },
+      "imagen": "assets/mapa-leonida.jpg",
+      "condiciones": {
+        "horario": "Según registro del mapa",
+        "clima": "Variable",
+        "requisito_previo": "hotel"
+      },
+      "descripcion": "Sachem está catalogado como hotel en Ocean Beach, Vice Beach. Referencia real: Decoplage, 100 Lincoln Rd, Miami Beach, FL 33139, USA."
+    },
+    {
+      "id": "NODE-009-L20",
+      "titulo": "The Atoll",
+      "categoria_id": "mision",
+      "zona": "Ocean Beach, Vice Beach",
+      "coordenadas": { "x": 99.3, "y": 59.5 },
+      "imagen": "assets/mapa-leonida.jpg",
+      "condiciones": {
+        "horario": "Según registro del mapa",
+        "clima": "Variable",
+        "requisito_previo": "hotel"
+      },
+      "descripcion": "The Atoll figura en Ocean Beach, Vice Beach bajo la categoría hotel. Referencia real: Loews Miami Beach, 1601 Collins Ave, Miami Beach, FL 33139, USA."
+    },
+    {
+      "id": "NODE-010-L22",
+      "titulo": "Bayfront Heights",
+      "categoria_id": "mision",
+      "zona": "Ocean Beach, Vice Beach",
+      "coordenadas": { "x": 100.0, "y": 62.6 },
+      "imagen": "assets/mapa-leonida.jpg",
+      "condiciones": {
+        "horario": "Según registro del mapa",
+        "clima": "Variable",
+        "requisito_previo": "hotel"
+      },
+      "descripcion": "Bayfront Heights está registrado en Ocean Beach, Vice Beach como hotel. Referencia real: Royal Palm South Beach, 1545 Collins Ave, Miami Beach, FL 33139, USA."
+    },
+    {
+      "id": "NODE-011-L25",
+      "titulo": "Dominion Hotel",
+      "categoria_id": "mision",
+      "zona": "Shore Dr, Ocean Beach, Vice Beach",
+      "coordenadas": { "x": 100.0, "y": 66.1 },
+      "imagen": "assets/mapa-leonida.jpg",
+      "condiciones": {
+        "horario": "Según registro del mapa",
+        "clima": "Variable",
+        "requisito_previo": "hotel"
+      },
+      "descripcion": "Dominion Hotel se ubica en Shore Dr, Ocean Beach, Vice Beach. Referencia real: Cardozo South Beach, 1300 Ocean Dr, Miami Beach, FL 33139, USA."
+    },
+    {
+      "id": "NODE-012-L36",
+      "titulo": "Ocean View Hotel",
+      "categoria_id": "mision",
+      "zona": "Shore Dr, Ocean Beach, Vice Beach",
+      "coordenadas": { "x": 100.0, "y": 73.9 },
+      "imagen": "assets/mapa-leonida.jpg",
+      "condiciones": {
+        "horario": "Según registro del mapa",
+        "clima": "Variable",
+        "requisito_previo": "enterable"
+      },
+      "descripcion": "Ocean View Hotel está registrado en Shore Dr, Ocean Beach, Vice Beach. Referencia real: Clevelander South Beach, 1020 Ocean Dr, Miami Beach, FL 33139, USA."
+    },
+    {
+      "id": "NODE-013-L48",
+      "titulo": "Bobby Hurricane's",
       "categoria_id": "coleccionable",
-      "zona": "Mount Kalaga • Norte",
-      "coordenadas": { "x": 42.5, "y": 17.5 },
+      "zona": "Shore Dr, Ocean Beach, Vice Beach",
+      "coordenadas": { "x": 100.0, "y": 80.6 },
       "imagen": "assets/mapa-leonida.jpg",
       "condiciones": {
-        "horario": "Amanecer o mediodía",
-        "clima": "Despejado",
-        "requisito_previo": "Vehículo todoterreno o aéreo"
+        "horario": "Según registro del mapa",
+        "clima": "Variable",
+        "requisito_previo": "retail"
       },
-      "descripcion_corta": "Punto elevado al norte de Leonida con vistas panorámicas, caminos forestales y zonas apartadas para coleccionables.",
-      "guia_paso_a_paso": [
-        "Sube por los caminos secundarios hacia las cotas más altas de Mount Kalaga.",
-        "Inspecciona miradores, antenas y bordes de acantilado con vista amplia."
-      ],
-      "recompensa": "Vista panorámica + punto de exploración norte",
-      "short_url": "https://www.youtube.com/@GTAVIWorld_es"
+      "descripcion": "Bobby Hurricane's aparece en Shore Dr, Ocean Beach, Vice Beach como comercio/local. Referencia real: Johnny Rockets, 728 Ocean Dr, Miami Beach, FL 33139, USA."
     },
     {
-      "id": "NODE-007",
-      "titulo": "Bulevar comercial de Ocean Beach",
-      "categoria_id": "coleccionable",
-      "zona": "Vice City • Sureste",
-      "coordenadas": { "x": 79.2, "y": 71.0 },
-      "imagen": "assets/mapa-leonida.jpg",
-      "condiciones": {
-        "horario": "Cualquier hora",
-        "clima": "Soleado o despejado",
-        "requisito_previo": "Ninguno"
-      },
-      "descripcion_corta": "Calles arboladas, plazas y locales cercanos a la playa donde suelen concentrarse detalles urbanos y coleccionables.",
-      "guia_paso_a_paso": [
-        "Avanza por las calles paralelas al mar revisando callejones, azoteas bajas y plazas.",
-        "Marca los puntos de interés para conectarlos con rutas de recolección rápidas."
-      ],
-      "recompensa": "Ruta urbana de exploración",
-      "short_url": "https://www.youtube.com/@GTAVIWorld_es"
-    },
-    {
-      "id": "NODE-008",
-      "titulo": "Distrito de canales y vida nocturna",
-      "categoria_id": "evento",
-      "zona": "Vice City • Centro",
-      "coordenadas": { "x": 70.5, "y": 53.5 },
-      "imagen": "assets/mapa-leonida.jpg",
-      "condiciones": {
-        "horario": "Noche",
-        "clima": "Cualquiera",
-        "requisito_previo": "Ninguno"
-      },
-      "descripcion_corta": "Zona de alta densidad urbana y canales donde los eventos callejeros y el tráfico nocturno cambian el ritmo de juego.",
-      "guia_paso_a_paso": [
-        "Visita la zona durante la noche para observar mayor actividad en calles y puentes.",
-        "Documenta situaciones inesperadas para convertirlas en clips cortos."
-      ],
-      "recompensa": "Material para Shorts nocturnos",
-      "short_url": "https://www.youtube.com/@GTAVIWorld_es"
-    },
-    {
-      "id": "NODE-009",
-      "titulo": "Autopista costera y desvíos rurales",
-      "categoria_id": "mecanica",
-      "zona": "Leonida • Eje Central",
-      "coordenadas": { "x": 56.0, "y": 47.5 },
-      "imagen": "assets/mapa-leonida.jpg",
-      "condiciones": {
-        "horario": "Cualquier hora",
-        "clima": "Lluvia o tormenta para prueba de agarre",
-        "requisito_previo": "Vehículo de prueba"
-      },
-      "descripcion_corta": "Tramo ideal para comparar comportamiento de suspensión, frenada y física bajo distintos climas y superficies.",
-      "guia_paso_a_paso": [
-        "Mantén velocidad constante en recta y toma curvas amplias para evaluar tracción.",
-        "Repite la prueba bajo lluvia para notar cambios en distancia de frenado."
-      ],
-      "recompensa": "Comparativa de físicas y conducción",
-      "short_url": "https://www.youtube.com/@GTAVIWorld_es"
-    },
-    {
-      "id": "NODE-010",
-      "titulo": "Embarcadero y zona de botes",
-      "categoria_id": "mecanica",
-      "zona": "Costa Sur • Bahía",
-      "coordenadas": { "x": 58.5, "y": 76.8 },
-      "imagen": "assets/mapa-leonida.jpg",
-      "condiciones": {
-        "horario": "Diurno",
-        "clima": "Oleaje moderado",
-        "requisito_previo": "Acceso al muelle"
-      },
-      "descripcion_corta": "Punto de transición entre tierra y mar para revisar embarcaciones, navegación costera y rutas por agua.",
-      "guia_paso_a_paso": [
-        "Localiza los muelles y rampas de botadura más cercanos a la bahía.",
-        "Comprueba líneas de costa y ensenadas para moverte sin depender de carreteras."
-      ],
-      "recompensa": "Dominio de rutas marítimas",
-      "short_url": "https://www.youtube.com/@GTAVIWorld_es"
-    },
-    {
-      "id": "NODE-011",
-      "titulo": "Cruce de vías y suburbios del oeste",
+      "id": "NODE-014-L85",
+      "titulo": "Vice Museum of Art",
       "categoria_id": "easter-egg",
-      "zona": "Oeste de Leonida • Suburbios",
-      "coordenadas": { "x": 33.0, "y": 44.0 },
+      "zona": "Ocean Beach, Vice Beach",
+      "coordenadas": { "x": 96.4, "y": 50.2 },
       "imagen": "assets/mapa-leonida.jpg",
       "condiciones": {
-        "horario": "Cualquier hora",
-        "clima": "Cualquiera",
-        "requisito_previo": "Ninguno"
+        "horario": "Según registro del mapa",
+        "clima": "Variable",
+        "requisito_previo": "other"
       },
-      "descripcion_corta": "Barrios residenciales y cruces secundarios con detalles cotidianos, comercios locales y referencias culturales.",
-      "guia_paso_a_paso": [
-        "Explora calles secundarias alejadas de la avenida principal.",
-        "Revisa escaparates, murales y vehículos estacionados en busca de guiños."
-      ],
-      "recompensa": "Hallazgo visual para comunidad",
-      "short_url": "https://www.youtube.com/@GTAVIWorld_es"
+      "descripcion": "Vice Museum of Art figura en Ocean Beach, Vice Beach. Referencia real: The Bass, 2100 Collins Ave, Miami Beach, FL 33139, USA."
     },
     {
-      "id": "NODE-012",
-      "titulo": "Reserva natural y mirador del norte",
-      "categoria_id": "evento",
-      "zona": "Norte de Leonida • Bosque",
-      "coordenadas": { "x": 58.0, "y": 23.0 },
+      "id": "NODE-015-L87",
+      "titulo": "Firefly Plaza",
+      "categoria_id": "easter-egg",
+      "zona": "Vice Beach",
+      "coordenadas": { "x": 94.1, "y": 45.0 },
       "imagen": "assets/mapa-leonida.jpg",
       "condiciones": {
-        "horario": "Atardecer",
-        "clima": "Despejado",
-        "requisito_previo": "Ninguno"
+        "horario": "Según registro del mapa",
+        "clima": "Variable",
+        "requisito_previo": "other"
       },
-      "descripcion_corta": "Entorno natural al norte donde se combinan senderos apartados, cambios de luz y posibles encuentros en ruta.",
-      "guia_paso_a_paso": [
-        "Recorre los caminos de tierra al atardecer con buena visibilidad.",
-        "Anota coordenadas exactas con doble clic en tu mapa si localizas un punto nuevo."
-      ],
-      "recompensa": "Nuevo nodo listo para ampliar el JSON",
-      "short_url": "https://www.youtube.com/@GTAVIWorld_es"
+      "descripcion": "Firefly Plaza está catalogada en Vice Beach. Referencia real: 2421 Lake Pancoast Dr, Miami Beach, FL 33140, USA."
+    },
+    {
+      "id": "NODE-016-L91",
+      "titulo": "4937 E Hwy 98",
+      "categoria_id": "coleccionable",
+      "zona": "Port Gellhorn",
+      "coordenadas": { "x": 10.0, "y": 10.0 },
+      "imagen": "assets/mapa-leonida.jpg",
+      "condiciones": {
+        "horario": "Según registro del mapa",
+        "clima": "Variable",
+        "requisito_previo": "supermarket"
+      },
+      "descripcion": "Punto ubicado en Port Gellhorn dentro de la categoría shop. Referencia real: 4937 E Hwy 98, Panama City, FL 32404, USA."
+    },
+    {
+      "id": "NODE-017-L99",
+      "titulo": "Pelican Harbor Marina",
+      "categoria_id": "easter-egg",
+      "zona": "Vice Beach",
+      "coordenadas": { "x": 85.4, "y": 43.3 },
+      "imagen": "assets/mapa-leonida.jpg",
+      "condiciones": {
+        "horario": "Según registro del mapa",
+        "clima": "Variable",
+        "requisito_previo": "other"
+      },
+      "descripcion": "Pelican Harbor Marina aparece en Vice Beach. Referencia real: Pelican Harbor Marina, 1275 NE 79th St, Miami, FL 33138, USA."
+    },
+    {
+      "id": "NODE-018-L101",
+      "titulo": "Vice Beach Welcome Mural",
+      "categoria_id": "easter-egg",
+      "zona": "Vice Beach",
+      "coordenadas": { "x": 87.9, "y": 42.1 },
+      "imagen": "assets/mapa-leonida.jpg",
+      "condiciones": {
+        "horario": "Según registro del mapa",
+        "clima": "Variable",
+        "requisito_previo": "other"
+      },
+      "descripcion": "Vice Beach Welcome Mural se encuentra en Vice Beach. Referencia real: Miami Beach Welcome Mural, 770 Arthur Godfrey Rd, Miami Beach, FL 33140, USA."
     }
   ]
 }
