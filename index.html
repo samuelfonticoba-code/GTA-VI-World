@@ -3,301 +3,343 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GTA VI World | Mapa Interactivo, Guías y Clips Virales</title>
-  <meta name="description" content="Portal interactivo de GTA VI: mapa de Leonida con zoom, guías de misiones, easter eggs y clips virales." />
-
+  <title>GTA VI World | Leonida Interactive Hub</title>
   <style>
     :root {
       --bg-body: #09080f;
-      --bg-surface: #12101c;
-      --bg-card: #181526;
-      --neon-pink: #ff2a85;
-      --neon-cyan: #00f0ff;
-      --neon-amber: #ffaa00;
-      --neon-green: #10b981;
+      --bg-surface: rgba(18, 16, 28, 0.82);
+      --bg-card: rgba(26, 23, 40, 0.88);
+      --accent: #00f0ff;
+      --accent-secondary: #ff2a85;
+      --accent-glow: rgba(0, 240, 255, 0.25);
+      --radius-ui: 12px;
+      --font-ui: 'Segoe UI', system-ui, -apple-system, sans-serif;
       --text-main: #f8fafc;
       --text-muted: #9ca3af;
-      --border: rgba(255, 255, 255, 0.09);
+      --border: rgba(255, 255, 255, 0.12);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
-    html { scroll-behavior: smooth; }
-    body { background: var(--bg-body); color: var(--text-main); line-height: 1.55; }
+    /* TEMA TÉCNICO: JASON (Cuadrado, táctico, cian/acero) */
+    body.theme-jason {
+      --bg-body: #06090e;
+      --bg-surface: rgba(11, 18, 28, 0.88);
+      --bg-card: rgba(15, 25, 38, 0.92);
+      --accent: #00e5ff;
+      --accent-secondary: #3b82f6;
+      --accent-glow: rgba(0, 229, 255, 0.28);
+      --radius-ui: 3px; /* Más cuadrado y técnico */
+      --border: rgba(0, 229, 255, 0.22);
+    }
 
-    /* 1. NAVBAR SUPERIOR (Estilo portal editorial) */
+    /* TEMA CARIBEÑO / VICE: LUCIA (Estilizado, magenta/oro, silueta palmera) */
+    body.theme-lucia {
+      --bg-body: #0d0711;
+      --bg-surface: rgba(24, 13, 30, 0.86);
+      --bg-card: rgba(34, 18, 42, 0.9);
+      --accent: #ff2a85;
+      --accent-secondary: #ffaa00;
+      --accent-glow: rgba(255, 42, 133, 0.28);
+      --radius-ui: 16px;
+      --border: rgba(255, 42, 133, 0.25);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: var(--font-ui); }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.55;
+      overflow-x: hidden;
+      transition: background 0.35s ease;
+    }
+
+    /* SOMBRAS AMBIENTALES DE FONDO (Retícula técnica vs Palmera Caribeña) */
+    .bg-watermark {
+      position: fixed; right: -40px; bottom: -20px; width: 480px; height: 480px;
+      pointer-events: none; z-index: 0; opacity: 0.08; transition: opacity 0.4s ease;
+    }
+
+    /* MODAL SELECTOR DE PROTAGONISTA (Estilo pantalla de carga GTA) */
+    .char-modal {
+      position: fixed; inset: 0; z-index: 999;
+      background: rgba(5, 6, 12, 0.94);
+      backdrop-filter: blur(18px);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 1.5rem;
+    }
+    .char-modal.hidden { display: none; }
+
+    .modal-header { text-align: center; margin-bottom: 1.75rem; }
+    .modal-header span {
+      color: #ffaa00; font-weight: 900; font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase;
+    }
+    .modal-header h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 900; text-transform: uppercase; }
+
+    .char-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(260px, 380px)); gap: 1.5rem; width: 100%; max-width: 800px;
+    }
+    @media (max-width: 680px) { .char-grid { grid-template-columns: 1fr; } }
+
+    .char-card {
+      position: relative; height: 420px; border-radius: 12px; overflow: hidden;
+      border: 2px solid rgba(255,255,255,0.15); cursor: pointer;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      background: #121524;
+    }
+    .char-card.jason:hover {
+      transform: translateY(-6px) scale(1.02); border-color: #00e5ff; box-shadow: 0 0 35px rgba(0,229,255,0.4);
+    }
+    .char-card.lucia:hover {
+      transform: translateY(-6px) scale(1.02); border-color: #ff2a85; box-shadow: 0 0 35px rgba(255,42,133,0.4);
+    }
+    .char-card img {
+      width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease;
+    }
+    .char-card:hover img { transform: scale(1.06); }
+    .char-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, transparent 35%, rgba(5,6,12,0.96) 100%);
+      display: flex; flex-direction: column; justify-content: flex-end; padding: 1.5rem;
+    }
+    .char-tag {
+      display: inline-block; width: fit-content; font-size: 0.72rem; font-weight: 900;
+      padding: 0.2rem 0.6rem; border-radius: 4px; text-transform: uppercase; margin-bottom: 0.4rem;
+    }
+    .char-card h2 { font-size: 1.8rem; font-weight: 900; text-transform: uppercase; }
+    .char-card p { font-size: 0.86rem; color: #cbd5e1; margin-top: 0.25rem; }
+
+    /* NAVBAR */
     .navbar {
       position: sticky; top: 0; z-index: 200;
-      background: rgba(9, 8, 15, 0.9);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-      padding: 0.75rem 1.5rem;
+      background: rgba(9, 8, 15, 0.88); backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border); padding: 0.75rem 1.5rem;
     }
-
     .nav-inner {
-      max-width: 1320px; margin: 0 auto;
+      max-width: 1340px; margin: 0 auto;
       display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
     }
-
-    .brand-group { display: flex; align-items: center; gap: 1.5rem; }
-
     .brand-logo {
       display: flex; align-items: center; gap: 0.65rem;
-      text-decoration: none; color: #fff; font-weight: 900; font-size: 1.15rem; letter-spacing: 0.03em;
+      text-decoration: none; color: #fff; font-weight: 900; font-size: 1.15rem;
     }
-
     .brand-logo img {
-      width: 38px; height: 38px; border-radius: 50%; object-fit: cover;
-      border: 2px solid var(--neon-pink);
+      width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent);
     }
-
-    .brand-logo span em {
-      font-style: normal;
-      background: linear-gradient(90deg, var(--neon-pink), var(--neon-amber));
-      padding: 0.1rem 0.45rem; border-radius: 5px; font-size: 0.95rem;
-    }
-
-    .nav-links { display: flex; gap: 1.25rem; flex-wrap: wrap; }
-    .nav-links a {
-      color: var(--text-muted); text-decoration: none; font-size: 0.9rem; font-weight: 600; transition: 0.15s;
-    }
+    .nav-links { display: flex; gap: 1.2rem; flex-wrap: wrap; }
+    .nav-links a { color: var(--text-muted); text-decoration: none; font-size: 0.9rem; font-weight: 600; }
     .nav-links a:hover { color: #fff; }
 
-    .nav-right { display: flex; align-items: center; gap: 0.75rem; }
-
-    .nav-search {
-      display: flex; align-items: center; gap: 0.5rem;
-      background: rgba(255,255,255,0.06); border: 1px solid var(--border);
-      border-radius: 8px; padding: 0.4rem 0.75rem; color: var(--text-muted);
+    .nav-right { display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap; }
+    .switch-char-btn {
+      background: rgba(255,255,255,0.08); color: var(--accent); border: 1px solid var(--accent);
+      padding: 0.42rem 0.85rem; border-radius: var(--radius-ui); font-weight: 800; font-size: 0.8rem; cursor: pointer;
     }
-    .nav-search input {
-      background: transparent; border: none; color: #fff; font-size: 0.85rem; width: 150px; outline: none;
-    }
-    .kbd-hint {
-      font-size: 0.7rem; background: rgba(255,255,255,0.1); padding: 0.1rem 0.4rem; border-radius: 4px;
-    }
-
     .btn-yt-nav {
-      background: var(--neon-pink); color: #fff; text-decoration: none;
-      padding: 0.48rem 0.95rem; border-radius: 8px; font-weight: 700; font-size: 0.85rem;
+      background: var(--accent); color: #05070e; text-decoration: none;
+      padding: 0.45rem 0.95rem; border-radius: var(--radius-ui); font-weight: 900; font-size: 0.85rem;
     }
 
-    .container { max-width: 1320px; margin: 0 auto; padding: 1.5rem; }
+    .container { position: relative; z-index: 1; max-width: 1340px; margin: 0 auto; padding: 1.5rem; }
 
-    /* 2. HERO BANNER CON 4 TARJETAS TRANSLÚCIDAS */
+    /* HERO DINÁMICO SEGÚN PERSONAJE */
     .hero-box {
-      position: relative; border-radius: 18px; overflow: hidden;
-      min-height: 230px; display: flex; align-items: flex-end;
+      position: relative; border-radius: var(--radius-ui); overflow: hidden;
+      min-height: 270px; display: flex; flex-direction: column; justify-content: flex-end;
       padding: 1.5rem; border: 1px solid var(--border);
-      background: linear-gradient(135deg, #1f1035, #3a1238, #0f2537);
+      box-shadow: 0 10px 40px var(--accent-glow);
       margin-bottom: 2.75rem;
     }
-
     .hero-bg {
       position: absolute; inset: 0; width: 100%; height: 100%;
-      object-fit: cover; opacity: 0.55; z-index: 0;
+      object-fit: cover; object-position: center 25%; opacity: 0.65; z-index: 0;
     }
-
     .hero-overlay {
       position: absolute; inset: 0;
-      background: linear-gradient(180deg, rgba(9,8,15,0.2) 0%, rgba(9,8,15,0.85) 100%);
+      background: linear-gradient(180deg, rgba(9,8,15,0.15) 0%, rgba(9,8,15,0.92) 100%);
       z-index: 1;
     }
+    .hero-persona-banner {
+      position: relative; z-index: 2; margin-bottom: 1rem;
+    }
+    .hero-persona-banner span {
+      font-size: 0.75rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent);
+    }
+    .hero-persona-banner h2 { font-size: 1.6rem; font-weight: 900; text-transform: uppercase; }
 
     .hero-cards {
       position: relative; z-index: 2; width: 100%;
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.9rem;
     }
-
     .glass-card {
-      background: rgba(18, 16, 28, 0.72);
-      backdrop-filter: blur(14px);
-      border: 1px solid rgba(255,255,255,0.14);
-      border-radius: 12px; padding: 1.1rem 1.25rem;
-      text-decoration: none; color: #fff; transition: transform 0.18s ease, border-color 0.18s ease;
+      background: var(--bg-surface); backdrop-filter: blur(14px);
+      border: 1px solid var(--border); border-radius: var(--radius-ui);
+      padding: 1rem 1.2rem; text-decoration: none; color: #fff; transition: 0.18s ease;
     }
+    .glass-card:hover { transform: translateY(-3px); border-color: var(--accent); }
+    .glass-card h3 { font-size: 0.98rem; font-weight: 900; text-transform: uppercase; margin-bottom: 0.2rem; }
+    .glass-card p { font-size: 0.82rem; color: #cbd5e1; }
 
-    .glass-card:hover { transform: translateY(-3px); border-color: var(--neon-cyan); }
-    .glass-card h3 { font-size: 1rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.03em; margin-bottom: 0.25rem; }
-    .glass-card p { font-size: 0.83rem; color: #cbd5e1; }
-
-    /* ENCABEZADOS DE SECCIÓN */
+    /* SECCIONES */
     .sec-header { margin-bottom: 1.25rem; }
     .sec-eyebrow {
-      font-size: 0.75rem; font-weight: 800; letter-spacing: 0.1em;
-      text-transform: uppercase; color: var(--neon-pink); display: block; margin-bottom: 0.2rem;
+      font-size: 0.75rem; font-weight: 900; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--accent); display: block;
     }
-    .sec-title { font-size: clamp(1.5rem, 3vw, 2.1rem); font-weight: 900; text-transform: uppercase; letter-spacing: -0.01em; }
-    .sec-desc { color: var(--text-muted); font-size: 0.95rem; max-width: 720px; margin-top: 0.35rem; }
+    .sec-title { font-size: clamp(1.5rem, 3vw, 2.1rem); font-weight: 900; text-transform: uppercase; }
 
-    /* 3. TARJETAS DESTACADAS (Estilo Guías del Juego) */
-    .featured-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 1.25rem; margin-bottom: 3rem;
-    }
-
-    .feat-card {
-      position: relative; border-radius: 14px; overflow: hidden; height: 220px;
-      border: 1px solid var(--border); background: var(--bg-card); cursor: pointer;
-      display: flex; flex-direction: column; justify-content: flex-end; padding: 1.25rem;
-      transition: transform 0.2s ease, border-color 0.2s ease;
-    }
-    .feat-card:hover { transform: translateY(-4px); border-color: var(--neon-pink); }
-    .feat-card img {
-      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.55; z-index: 0;
-    }
-    .feat-card::after {
-      content: ""; position: absolute; inset: 0;
-      background: linear-gradient(180deg, transparent 20%, rgba(9,8,15,0.95) 100%); z-index: 1;
-    }
-    .feat-badge {
-      position: absolute; top: 0.9rem; right: 0.9rem; z-index: 2;
-      font-size: 0.72rem; font-weight: 900; text-transform: uppercase;
-      padding: 0.25rem 0.65rem; border-radius: 6px; color: #05070e;
-    }
-    .feat-info { position: relative; z-index: 2; }
-    .feat-info h4 { font-size: 1.15rem; font-weight: 800; margin-bottom: 0.2rem; }
-    .feat-info span { font-size: 0.82rem; color: var(--text-muted); }
-
-    /* 4. SECCIÓN MAPA INTERACTIVO CON ZOOM + INSPECTOR */
-    .map-section { margin-bottom: 3.25rem; }
+    /* MAPA INTERACTIVO MEJORADO (Estilo Glassmorphism + Controles Integrados) */
+    .map-section { margin-bottom: 3rem; }
     .workspace {
-      display: grid; grid-template-columns: 1.45fr 1fr; gap: 1.25rem; align-items: start;
+      display: grid; grid-template-columns: 1.55fr 1fr; gap: 1.25rem; align-items: start;
     }
     @media (max-width: 960px) { .workspace { grid-template-columns: 1fr; } }
 
     .map-box {
-      background: var(--bg-surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden;
+      background: var(--bg-surface); backdrop-filter: blur(16px);
+      border: 1px solid var(--border); border-radius: var(--radius-ui);
+      overflow: hidden; box-shadow: 0 12px 35px rgba(0,0,0,0.45);
     }
 
-    .map-controls-bar {
-      padding: 0.75rem 1rem; border-bottom: 1px solid var(--border);
-      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;
+    .map-header-bar {
+      padding: 0.85rem 1.1rem;
+      background: linear-gradient(90deg, rgba(255,255,255,0.04), transparent);
+      border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.6rem;
     }
 
     .cat-pills { display: flex; flex-wrap: wrap; gap: 0.4rem; }
     .pill {
-      padding: 0.35rem 0.75rem; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
+      padding: 0.35rem 0.75rem; border-radius: var(--radius-ui); font-size: 0.78rem; font-weight: 700;
       background: rgba(255,255,255,0.05); color: var(--text-muted); border: 1px solid var(--border); cursor: pointer;
     }
-    .pill.active { background: var(--neon-cyan); color: #05070e; border-color: var(--neon-cyan); }
+    .pill.active { background: var(--accent); color: #05070e; border-color: var(--accent); }
 
     .zoom-controls { display: flex; gap: 0.35rem; }
     .zoom-btn {
       background: rgba(255,255,255,0.08); color: #fff; border: 1px solid var(--border);
-      width: 30px; height: 30px; border-radius: 6px; font-weight: 800; cursor: pointer;
+      width: 32px; height: 32px; border-radius: var(--radius-ui); font-weight: 900; cursor: pointer;
     }
-    .zoom-btn:hover { border-color: var(--neon-cyan); color: var(--neon-cyan); }
+    .zoom-btn:hover { border-color: var(--accent); color: var(--accent); }
 
     .map-viewport {
-      position: relative; width: 100%; aspect-ratio: 16 / 10; min-height: 410px;
-      background-color: #0b1222;
-      background-image: linear-gradient(rgba(0, 240, 255, 0.06) 1px, transparent 1px),
-                        linear-gradient(90deg, rgba(0, 240, 255, 0.06) 1px, transparent 1px);
-      background-size: 32px 32px;
-      overflow: hidden; cursor: grab;
+      position: relative; width: 100%; aspect-ratio: 16 / 10; min-height: 440px;
+      background: #070b14; overflow: hidden; cursor: grab;
     }
     .map-viewport:active { cursor: grabbing; }
 
-    .map-stage {
-      position: relative; width: 100%; height: 100%;
-      transform-origin: center center;
-      transition: transform 0.12s ease-out;
+    /* Viñeta sutil para que el mapa se integre con la estética del portal */
+    .map-vignette {
+      position: absolute; inset: 0; pointer-events: none; z-index: 5;
+      box-shadow: inset 0 0 45px rgba(5, 7, 14, 0.85);
     }
 
-    .map-img {
-      width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none;
+    .map-stage {
+      position: relative; width: 100%; height: 100%;
+      transform-origin: center center; transition: transform 0.12s ease-out;
     }
+    .map-img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
 
     .map-pin {
       position: absolute; transform: translate(-50%, -50%);
       width: 30px; height: 30px; border-radius: 50%;
       display: flex; align-items: center; justify-content: center;
       font-size: 0.85rem; cursor: pointer; border: 2px solid #fff;
-      box-shadow: 0 2px 12px rgba(0,0,0,0.85); z-index: 10;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.9); z-index: 10;
     }
-    .map-pin.selected { transform: translate(-50%, -50%) scale(1.3); z-index: 20; box-shadow: 0 0 16px var(--neon-cyan); }
+    .map-pin.selected {
+      transform: translate(-50%, -50%) scale(1.32); z-index: 20; box-shadow: 0 0 18px var(--accent);
+    }
 
     .map-bottom {
-      padding: 0.6rem 1rem; background: rgba(0,0,0,0.35); border-top: 1px solid var(--border);
+      padding: 0.65rem 1.1rem; background: rgba(0,0,0,0.4); border-top: 1px solid var(--border);
       font-size: 0.78rem; color: var(--text-muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;
     }
 
-    /* Panel Inspector Derecho */
+    /* INSPECTOR DERECHO */
     .inspector {
-      background: var(--bg-surface); border: 1px solid var(--border); border-radius: 16px;
+      background: var(--bg-surface); backdrop-filter: blur(16px);
+      border: 1px solid var(--border); border-radius: var(--radius-ui);
       padding: 1.25rem; display: flex; flex-direction: column; gap: 0.9rem;
     }
     .inspector-cover {
-      width: 100%; height: 195px; object-fit: cover; border-radius: 10px; background: #0a0912; border: 1px solid var(--border);
+      width: 100%; height: 195px; object-fit: cover; border-radius: var(--radius-ui); border: 1px solid var(--border);
     }
     .meta-grid {
       display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;
-      background: var(--bg-card); padding: 0.75rem; border-radius: 10px; font-size: 0.82rem;
+      background: var(--bg-card); padding: 0.75rem; border-radius: var(--radius-ui); font-size: 0.82rem;
     }
     .meta-grid span { display: block; color: var(--text-muted); font-size: 0.72rem; }
     .steps-list { padding-left: 1.2rem; font-size: 0.88rem; color: #d1d5db; }
-    .steps-list li { margin-bottom: 0.35rem; }
-
     .btn-clip {
       display: flex; align-items: center; justify-content: center; gap: 0.5rem;
-      background: linear-gradient(135deg, var(--neon-pink), #d91b6c);
-      color: #fff; text-decoration: none; font-weight: 800; padding: 0.75rem; border-radius: 10px;
+      background: var(--accent); color: #05070e; text-decoration: none; font-weight: 900;
+      padding: 0.75rem; border-radius: var(--radius-ui);
     }
 
-    /* 5. SECCIÓN DE CLIPS Y SHORTS DE STREAMERS */
-    .clips-section { margin-bottom: 3rem; }
+    /* CLIPS */
     .clips-grid {
       display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.15rem;
     }
     .clip-card {
-      background: var(--bg-surface); border: 1px solid var(--border); border-radius: 14px;
+      background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-ui);
       overflow: hidden; display: flex; flex-direction: column; transition: 0.2s;
     }
-    .clip-card:hover { border-color: var(--neon-cyan); transform: translateY(-3px); }
-    .clip-thumb {
-      position: relative; height: 165px; background: #0d0c18; overflow: hidden;
-    }
-    .clip-thumb img { width: 100%; height: 100%; object-fit: cover; opacity: 0.8; }
+    .clip-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+    .clip-thumb { position: relative; height: 160px; background: #0d0c18; }
+    .clip-thumb img { width: 100%; height: 100%; object-fit: cover; opacity: 0.82; }
     .play-badge {
       position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
-      background: rgba(0,0,0,0.3); font-size: 2rem; color: #fff;
+      background: rgba(0,0,0,0.28); font-size: 2rem; color: #fff;
     }
-    .clip-body { padding: 1rem; flex: 1; display: flex; flex-direction: column; gap: 0.45rem; }
-    .clip-body h4 { font-size: 0.98rem; }
-    .clip-body p { font-size: 0.82rem; color: var(--text-muted); flex: 1; }
-    .clip-link {
-      color: var(--neon-cyan); font-weight: 700; font-size: 0.84rem; text-decoration: none; margin-top: 0.4rem;
-    }
-
-    footer {
-      border-top: 1px solid var(--border); padding: 2rem 1.5rem; text-align: center;
-      color: var(--text-muted); font-size: 0.85rem;
-    }
+    .clip-body { padding: 1rem; flex: 1; display: flex; flex-direction: column; gap: 0.4rem; }
+    .clip-link { color: var(--accent); font-weight: 800; font-size: 0.84rem; text-decoration: none; margin-top: auto; }
   </style>
 </head>
-<body>
+<body class="theme-jason">
 
-  <!-- 1. BARRA SUPERIOR CON LOGO DEL CANAL -->
-  <nav class="navbar">
-    <div class="nav-inner">
-      <div class="brand-group">
-        <a href="#" class="brand-logo">
-          <img src="assets/logo.jpg" alt="Logo GTA VI World" onerror="this.src='assets/logo.png'; this.onerror=null;" />
-          <span>GTA <em>VI</em> WORLD</span>
-        </a>
-        <div class="nav-links">
-          <a href="#destacados">Lo destacado</a>
-          <a href="#mapa-interactivo">Mapa Leonida</a>
-          <a href="#clips-virales">Clips y Shorts</a>
+  <!-- MARCA DE AGUA AMBIENTAL (Cambia dinámicamente entre retícula técnica y palmera caribeña) -->
+  <div class="bg-watermark" id="bgWatermark"></div>
+
+  <!-- SELECTOR DE PROTAGONISTA ESTILO PANTALLA DE CARGA GTA -->
+  <div class="char-modal" id="charModal">
+    <div class="modal-header">
+      <span>GTA VI World • Selecciona tu perspectiva</span>
+      <h1>Elige tu protagonista</h1>
+    </div>
+    <div class="char-grid">
+      <div class="char-card jason" onclick="selectCharacter('jason')">
+        <img src="assets/jason-hero.jpg" alt="Jason" onerror="this.src='assets/hero-banner.jpg'" />
+        <div class="char-overlay">
+          <span class="char-tag" style="background:#00e5ff; color:#05070e;">Enfoque Táctico • Arsenal y Golpes</span>
+          <h2>Jason</h2>
+          <p>Interfaz técnica, análisis de misiones de alto riesgo, vehículos y equipamiento.</p>
         </div>
       </div>
 
-      <div class="nav-right">
-        <div class="nav-search">
-          <span>🔍</span>
-          <input type="text" id="globalSearch" placeholder="Buscar secreto o zona..." />
-          <span class="kbd-hint">Ctrl K</span>
+      <div class="char-card lucia" onclick="selectCharacter('lucia')">
+        <img src="assets/lucia-hero.jpg" alt="Lucia" onerror="this.src='assets/hero-banner.jpg'" />
+        <div class="char-overlay">
+          <span class="char-tag" style="background:#ff2a85; color:#fff;">Enfoque Vice • Secretos y Calles</span>
+          <h2>Lucia</h2>
+          <p>Estética caribeña, misterios ocultos de Leonida, contactos y eventos callejeros.</p>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="#" class="brand-logo">
+        <img src="assets/logo.jpg" alt="GTA VI World" onerror="this.src='assets/logo.png'; this.onerror=null;" />
+        <span>GTA VI WORLD</span>
+      </a>
+      <div class="nav-links">
+        <a href="#mapa-interactivo">Mapa Leonida</a>
+        <a href="#clips-virales">Clips y Shorts</a>
+      </div>
+      <div class="nav-right">
+        <button class="switch-char-btn" onclick="openCharacterModal()" id="currentCharBtn">🔄 Cambiar Protagonista</button>
         <a href="https://www.youtube.com/@GTAVIWorld_es" target="_blank" rel="noopener" class="btn-yt-nav">▶ YouTube</a>
       </div>
     </div>
@@ -305,20 +347,26 @@
 
   <div class="container">
 
-    <!-- 2. HERO BANNER CON 4 TARJETAS DE ACCESO RÁPIDO -->
+    <!-- HERO BANNER TEMÁTICO -->
     <section class="hero-box">
-      <img src="assets/hero-banner.jpg" alt="Vice City Leonida" class="hero-bg" onerror="this.style.display='none'" />
+      <img src="assets/jason-hero.jpg" alt="Protagonista" class="hero-bg" id="heroPersonaImg" onerror="this.src='assets/hero-banner.jpg'" />
       <div class="hero-overlay"></div>
+
+      <div class="hero-persona-banner" id="heroPersonaText">
+        <span>Modo Táctico Activo • Jason</span>
+        <h2>Operaciones y Datos de Leonida</h2>
+      </div>
+
       <div class="hero-cards">
-        <a href="#mapa-interactivo" onclick="filterFromHero('easter-egg')" class="glass-card">
+        <a href="#mapa-interactivo" onclick="setCategory('easter-egg')" class="glass-card">
           <h3>🥚 Easter Eggs</h3>
-          <p>Secretos ocultos y referencias verificadas</p>
+          <p>Secretos ocultos verificados en el mapa</p>
         </a>
-        <a href="#mapa-interactivo" onclick="filterFromHero('mision')" class="glass-card">
+        <a href="#mapa-interactivo" onclick="setCategory('mision')" class="glass-card">
           <h3>🎯 Misiones</h3>
-          <p>Rutas óptimas, requisitos y recompensas</p>
+          <p>Guías tácticas, requisitos y botín</p>
         </a>
-        <a href="#mapa-interactivo" onclick="filterFromHero('all')" class="glass-card">
+        <a href="#mapa-interactivo" onclick="setCategory('all')" class="glass-card">
           <h3>🗺️ Mapa</h3>
           <p>Leonida interactivo con zoom y coordenadas</p>
         </a>
@@ -329,30 +377,16 @@
       </div>
     </section>
 
-    <!-- 3. SECCIÓN DESTACADA (Estilo Guías del Juego) -->
-    <section id="destacados">
-      <div class="sec-header">
-        <span class="sec-eyebrow">Ya disponibles</span>
-        <h2 class="sec-title">Guías y Descubrimientos</h2>
-        <p class="sec-desc">Easter eggs, misiones, eventos aleatorios y mecánicas verificadas de Leonida: cada hallazgo conectado con su ubicación en el mapa y su clip.</p>
-      </div>
-
-      <div class="featured-grid" id="featuredGrid">
-        <!-- Se llena automáticamente desde leonida_db.json -->
-      </div>
-    </section>
-
-    <!-- 4. MAPA INTERACTIVO CON ZOOM -->
+    <!-- MAPA INTERACTIVO MEJORADO -->
     <section id="mapa-interactivo" class="map-section">
       <div class="sec-header">
-        <span class="sec-eyebrow">Exploración Táctica</span>
-        <h2 class="sec-title">Mapa Interactivo de Leonida</h2>
-        <p class="sec-desc">Usa la rueda del ratón o los botones <strong>+ / −</strong> para hacer zoom, arrastra para moverte y haz clic en cualquier marcador para ver su guía.</p>
+        <span class="sec-eyebrow">Radar Satelital de Leonida</span>
+        <h2 class="sec-title">Mapa Interactivo y Coordenadas</h2>
       </div>
 
       <div class="workspace">
         <div class="map-box">
-          <div class="map-controls-bar">
+          <div class="map-header-bar">
             <div class="cat-pills" id="catPills"></div>
             <div class="zoom-controls">
               <button class="zoom-btn" onclick="changeZoom(0.25)" title="Acercar">+</button>
@@ -362,70 +396,86 @@
           </div>
 
           <div class="map-viewport" id="mapViewport">
+            <div class="map-vignette"></div>
             <div class="map-stage" id="mapStage">
-              <img src="assets/mapa-leonida.jpg" alt="Mapa de Leonida" class="map-img" id="mapImage"
+              <img src="assets/mapa-leonida.jpg" alt="Mapa de Leonida" class="map-img"
                    onerror="if(!this.dataset.triedPng){this.dataset.triedPng='1';this.src='assets/mapa-leonida.png';}else{this.style.display='none';}" />
             </div>
           </div>
 
           <div class="map-bottom">
-            <span id="zoomLabel">Zoom: 100% • Arrastra para mover</span>
+            <span id="zoomLabel">Zoom: 100% • Rueda del ratón para acercar</span>
             <span id="coordHelper">Doble clic en el mapa para copiar coordenadas (X, Y)</span>
           </div>
         </div>
 
         <aside class="inspector" id="inspectorPanel">
-          <p style="color: var(--text-muted);">Cargando ficha de descubrimiento...</p>
+          <p style="color: var(--text-muted);">Cargando base de datos...</p>
         </aside>
       </div>
     </section>
 
-    <!-- 5. SECCIÓN DE CLIPS Y SHORTS DE GTA -->
-    <section id="clips-virales" class="clips-section">
+    <!-- CLIPS Y SHORTS -->
+    <section id="clips-virales">
       <div class="sec-header">
         <span class="sec-eyebrow">Comunidad & Streamers</span>
-        <h2 class="sec-title">Clips y Shorts Recientes</h2>
-        <p class="sec-desc">Los momentos más sorprendentes descubiertos en directo, recortados y verificados en nuestro canal oficial.</p>
+        <h2 class="sec-title">Clips y Shorts Destacados</h2>
       </div>
-
-      <div class="clips-grid" id="clipsGrid">
-        <!-- Se llena automáticamente desde leonida_db.json -->
-      </div>
+      <div class="clips-grid" id="clipsGrid"></div>
     </section>
 
   </div>
-
-  <footer>
-    <p><strong>GTA VI World</strong> • Portal Interactivo de Descubrimientos y Datos de Leonida.</p>
-    <p style="margin-top:0.35rem;">Canal oficial: <a href="https://www.youtube.com/@GTAVIWorld_es" target="_blank" rel="noopener" style="color:var(--neon-cyan);">@GTAVIWorld_es</a></p>
-  </footer>
 
   <script>
     let db = { categorias: [], nodos: [] };
     let activeCat = 'all';
     let selectedNodeId = null;
+    let scale = 1, panX = 0, panY = 0, isDragging = false, startX = 0, startY = 0;
 
-    // Variables de Zoom y Arrastre del Mapa
-    let scale = 1;
-    let panX = 0;
-    let panY = 0;
-    let isDragging = false;
-    let startX = 0;
-    let startY = 0;
+    // SVGs de fondo según protagonista (Retícula técnica vs Palmera caribeña)
+    const WATERMARKS = {
+      jason: `<svg viewBox="0 0 200 200" fill="none" stroke="#00e5ff" stroke-width="2"><circle cx="100" cy="100" r="80"/><circle cx="100" cy="100" r="45"/><line x1="100" y1="5" x2="100" y2="195"/><line x1="5" y1="100" x2="195" y2="100"/></svg>`,
+      lucia: `<svg viewBox="0 0 200 200" fill="#ff2a85"><path d="M95 190 Q100 120 115 75 Q85 60 55 75 Q80 50 112 62 Q95 30 65 28 Q102 22 120 55 Q145 25 175 35 Q145 42 125 65 Q160 65 180 88 Q150 78 122 76 Q108 125 105 190 Z"/></svg>`
+    };
+
+    function selectCharacter(char) {
+      document.body.className = `theme-${char}`;
+      document.getElementById('charModal').classList.add('hidden');
+      document.getElementById('bgWatermark').innerHTML = WATERMARKS[char];
+
+      const heroImg = document.getElementById('heroPersonaImg');
+      const heroText = document.getElementById('heroPersonaText');
+      const btn = document.getElementById('currentCharBtn');
+
+      if (char === 'jason') {
+        heroImg.src = 'assets/jason-hero.jpg';
+        heroText.innerHTML = `<span>Modo Táctico • Jason</span><h2>Arsenal, Golpes y Rutas de Leonida</h2>`;
+        btn.textContent = '🎯 Jason (Cambiar)';
+      } else {
+        heroImg.src = 'assets/lucia-hero.jpg';
+        heroText.innerHTML = `<span>Modo Caribe / Vice • Lucia</span><h2>Secretos Ocultos y Noches de Leonida</h2>`;
+        btn.textContent = '🌴 Lucia (Cambiar)';
+      }
+      localStorage.setItem('gtavi_persona', char);
+    }
+
+    function openCharacterModal() {
+      document.getElementById('charModal').classList.remove('hidden');
+    }
 
     async function initApp() {
+      const saved = localStorage.getItem('gtavi_persona');
+      if (saved) selectCharacter(saved);
+
       try {
         const res = await fetch('data/leonida_db.json');
-        if (!res.ok) throw new Error('No se encontró data/leonida_db.json');
         db = await res.json();
         renderCategoryPills();
-        renderFeaturedCards();
         renderMapPins();
         renderClipsGrid();
         if (db.nodos.length > 0) selectNode(db.nodos[0].id);
       } catch (err) {
-        document.getElementById('inspectorPanel').innerHTML =
-          `<p style="color:#ff2a85;">Error: ${err.message}</p>`;
+        document.getElementById('inspectorPanel').innerHTML = `<p style="color:#ff2a85;">Error cargando data/leonida_db.json</p>`;
       }
     }
 
@@ -450,38 +500,10 @@
       renderClipsGrid();
     }
 
-    function filterFromHero(catId) {
-      setCategory(catId);
-    }
-
-    function renderFeaturedCards() {
-      const grid = document.getElementById('featuredGrid');
-      const items = db.nodos.slice(0, 3);
-      grid.innerHTML = items.map(n => {
-        const cat = getCatInfo(n.categoria_id);
-        return `
-          <article class="feat-card" onclick="selectNode('${n.id}'); document.getElementById('mapa-interactivo').scrollIntoView({behavior:'smooth'});">
-            <img src="${n.imagen || 'assets/mapa-leonida.jpg'}" alt="${n.titulo}" onerror="this.style.display='none'" />
-            <span class="feat-badge" style="background:${cat.color};">${cat.nombre}</span>
-            <div class="feat-info">
-              <h4>${n.titulo}</h4>
-              <span>📍 ${n.zona} • Clic para ver en el mapa</span>
-            </div>
-          </article>
-        `;
-      }).join('');
-    }
-
     function renderMapPins() {
       const stage = document.getElementById('mapStage');
       stage.querySelectorAll('.map-pin').forEach(p => p.remove());
-      const q = document.getElementById('globalSearch').value.toLowerCase();
-
-      const filtered = db.nodos.filter(n => {
-        const matchCat = activeCat === 'all' || n.categoria_id === activeCat;
-        const matchText = !q || n.titulo.toLowerCase().includes(q) || n.zona.toLowerCase().includes(q) || n.descripcion_corta.toLowerCase().includes(q);
-        return matchCat && matchText;
-      });
+      const filtered = activeCat === 'all' ? db.nodos : db.nodos.filter(n => n.categoria_id === activeCat);
 
       filtered.forEach(node => {
         const cat = getCatInfo(node.categoria_id);
@@ -490,7 +512,6 @@
         pin.style.left = `${node.coordenadas.x}%`;
         pin.style.top = `${node.coordenadas.y}%`;
         pin.style.backgroundColor = cat.color;
-        pin.title = `${node.titulo} (${node.zona})`;
         pin.textContent = cat.icono;
         pin.onclick = (e) => { e.stopPropagation(); selectNode(node.id); };
         stage.appendChild(pin);
@@ -507,7 +528,7 @@
 
       document.getElementById('inspectorPanel').innerHTML = `
         <img src="${node.imagen || 'assets/mapa-leonida.jpg'}" alt="${node.titulo}" class="inspector-cover" onerror="this.style.display='none'" />
-        <div style="font-size:0.8rem; color:${cat.color}; font-weight:800;">${cat.icono} ${cat.nombre} • 📍 ${node.zona}</div>
+        <div style="font-size:0.8rem; color:var(--accent); font-weight:800;">${cat.icono} ${cat.nombre} • 📍 ${node.zona}</div>
         <h3 style="font-size:1.2rem; font-weight:800;">${node.titulo}</h3>
         <p style="font-size:0.88rem; color:var(--text-muted);">${node.descripcion_corta}</p>
         <div class="meta-grid">
@@ -517,7 +538,7 @@
           <div><span>Recompensa</span><strong>${node.recompensa}</strong></div>
         </div>
         <div>
-          <strong style="font-size:0.85rem; display:block; margin-bottom:0.35rem;">📋 Guía de activación:</strong>
+          <strong style="font-size:0.85rem; display:block; margin-bottom:0.35rem;">📋 Guía paso a paso:</strong>
           <ol class="steps-list">${stepsHtml}</ol>
         </div>
         <a href="${node.short_url || 'https://www.youtube.com/@GTAVIWorld_es'}" target="_blank" rel="noopener" class="btn-clip">
@@ -528,13 +549,7 @@
 
     function renderClipsGrid() {
       const grid = document.getElementById('clipsGrid');
-      const q = document.getElementById('globalSearch').value.toLowerCase();
-      const filtered = db.nodos.filter(n => {
-        const matchCat = activeCat === 'all' || n.categoria_id === activeCat;
-        const matchText = !q || n.titulo.toLowerCase().includes(q) || n.zona.toLowerCase().includes(q);
-        return matchCat && matchText;
-      });
-
+      const filtered = activeCat === 'all' ? db.nodos : db.nodos.filter(n => n.categoria_id === activeCat);
       grid.innerHTML = filtered.map(n => `
         <article class="clip-card">
           <div class="clip-thumb">
@@ -542,16 +557,15 @@
             <div class="play-badge">▶</div>
           </div>
           <div class="clip-body">
-            <span style="font-size:0.74rem; color:var(--neon-pink); font-weight:800;">📍 ${n.zona}</span>
+            <span style="font-size:0.74rem; color:var(--accent); font-weight:800;">📍 ${n.zona}</span>
             <h4>${n.titulo}</h4>
-            <p>${n.descripcion_corta}</p>
+            <p style="font-size:0.82rem; color:var(--text-muted);">${n.descripcion_corta}</p>
             <a href="${n.short_url || 'https://www.youtube.com/@GTAVIWorld_es'}" target="_blank" rel="noopener" class="clip-link">Ver en YouTube Shorts →</a>
           </div>
         </article>
       `).join('');
     }
 
-    // Lógica de Zoom y Arrastre en el Mapa
     const viewport = document.getElementById('mapViewport');
     const stage = document.getElementById('mapStage');
 
@@ -559,58 +573,19 @@
       stage.style.transform = `translate(${panX}px, ${panY}px) scale(${scale})`;
       document.getElementById('zoomLabel').textContent = `Zoom: ${Math.round(scale * 100)}% • Arrastra para mover`;
     }
+    function changeZoom(d) { scale = Math.min(3.5, Math.max(1, scale + d)); if (scale === 1) { panX = 0; panY = 0; } applyTransform(); }
+    function resetZoom() { scale = 1; panX = 0; panY = 0; applyTransform(); }
 
-    function changeZoom(delta) {
-      scale = Math.min(3.5, Math.max(1, scale + delta));
-      if (scale === 1) { panX = 0; panY = 0; }
-      applyTransform();
-    }
-
-    function resetZoom() {
-      scale = 1; panX = 0; panY = 0;
-      applyTransform();
-    }
-
-    viewport.addEventListener('wheel', (e) => {
-      e.preventDefault();
-      changeZoom(e.deltaY < 0 ? 0.2 : -0.2);
-    }, { passive: false });
-
-    viewport.addEventListener('mousedown', (e) => {
-      if (scale <= 1) return;
-      isDragging = true;
-      startX = e.clientX - panX;
-      startY = e.clientY - panY;
-    });
-
-    window.addEventListener('mousemove', (e) => {
-      if (!isDragging) return;
-      panX = e.clientX - startX;
-      panY = e.clientY - startY;
-      applyTransform();
-    });
-
+    viewport.addEventListener('wheel', (e) => { e.preventDefault(); changeZoom(e.deltaY < 0 ? 0.2 : -0.2); }, { passive: false });
+    viewport.addEventListener('mousedown', (e) => { if (scale <= 1) return; isDragging = true; startX = e.clientX - panX; startY = e.clientY - panY; });
+    window.addEventListener('mousemove', (e) => { if (!isDragging) return; panX = e.clientX - startX; panY = e.clientY - startY; applyTransform(); });
     window.addEventListener('mouseup', () => { isDragging = false; });
 
-    // Coordenadas exactas incluso con zoom activo
     stage.addEventListener('dblclick', (e) => {
       const rect = stage.getBoundingClientRect();
       const x = (((e.clientX - rect.left) / rect.width) * 100).toFixed(1);
       const y = (((e.clientY - rect.top) / rect.height) * 100).toFixed(1);
-      document.getElementById('coordHelper').innerHTML = `<strong style="color:var(--neon-cyan);">Coordenadas: "x": ${x}, "y": ${y}</strong>`;
-    });
-
-    // Buscador global y atajo Ctrl + K
-    document.getElementById('globalSearch').addEventListener('input', () => {
-      renderMapPins();
-      renderClipsGrid();
-    });
-
-    window.addEventListener('keydown', (e) => {
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
-        e.preventDefault();
-        document.getElementById('globalSearch').focus();
-      }
+      document.getElementById('coordHelper').innerHTML = `<strong style="color:var(--accent);">Coordenadas: "x": ${x}, "y": ${y}</strong>`;
     });
 
     initApp();
