@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GTA VI World | Mapa Interactivo y Base de Datos</title>
+  <style>
+    :root {
+      --bg-dark: #070911;
+      --bg-panel: #101423;
+      --bg-card: #151b2e;
+      --neon-pink: #ff2a85;
+      --neon-cyan: #00f0ff;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: rgba(255, 255, 255, 0.09);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { background: var(--bg-dark); color: var(--text-main); line-height: 1.5; }
+    .topbar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      padding: 0.9rem 1.5rem; background: var(--bg-panel); border-bottom: 1px solid var(--border); gap: 1rem;
+    }
+    .brand { font-weight: 800; font-size: 1.2rem; }
+    .btn {
+      padding: 0.55rem 1rem; border-radius: 8px; font-weight: 700; font-size: 0.85rem;
+      text-decoration: none; cursor: pointer; border: none; display: inline-flex; align-items: center; gap: 0.4rem;
+    }
+    .btn-yt { background: var(--neon-pink); color: #fff; }
+    .workspace {
+      display: grid; grid-template-columns: 1.4fr 1fr; gap: 1.25rem;
+      padding: 1.25rem 1.5rem; max-width: 1350px; margin: 0 auto;
+    }
+    @media (max-width: 900px) { .workspace { grid-template-columns: 1fr; } }
+    .map-panel, .inspector-panel {
+      background: var(--bg-panel); border: 1px solid var(--border); border-radius: 14px; overflow: hidden;
+    }
+    .map-toolbar { padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .pill {
+      padding: 0.35rem 0.75rem; border-radius: 999px; font-size: 0.78rem; font-weight: 600;
+      background: rgba(255,255,255,0.05); color: var(--text-muted); border: 1px solid var(--border); cursor: pointer;
+    }
+    .pill.active { background: var(--neon-cyan); color: #05070e; border-color: var(--neon-cyan); }
+    .map-viewport {
+      position: relative; width: 100%; aspect-ratio: 16 / 10; min-height: 360px;
+      background-color: #0b1324;
+      background-image: linear-gradient(rgba(0, 240, 255, 0.06) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(0, 240, 255, 0.06) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+    .map-bg-img { width: 100%; height: 100%; object-fit: cover; opacity: 0.8; display: block; }
+    .map-pin {
+      position: absolute; transform: translate(-50%, -50%); width: 30px; height: 30px;
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      cursor: pointer; border: 2px solid #fff; box-shadow: 0 0 12px rgba(0,0,0,0.8); z-index: 10;
+    }
+    .map-pin.selected { transform: translate(-50%, -50%) scale(1.25); z-index: 20; }
+    .map-footer-bar {
+      padding: 0.6rem 1rem; background: rgba(0,0,0,0.3); border-top: 1px solid var(--border);
+      font-size: 0.78rem; color: var(--text-muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;
+    }
+    .inspector-panel { padding: 1.25rem; display: flex; flex-direction: column; gap: 0.85rem; }
+    .inspector-img { width: 100%; height: 185px; object-fit: cover; border-radius: 10px; background: #0a0e1a; }
+    .cond-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;
+      background: var(--bg-card); padding: 0.75rem; border-radius: 8px; font-size: 0.82rem;
+    }
+    .cond-grid span { display: block; color: var(--text-muted); font-size: 0.72rem; }
+    .steps-list { padding-left: 1.2rem; font-size: 0.88rem; color: #cbd5e1; }
+    .steps-list li { margin-bottom: 0.3rem; }
+    .catalog-section { max-width: 1350px; margin: 0 auto 3rem; padding: 0 1.5rem; }
+    .search-bar {
+      width: 100%; padding: 0.75rem 1rem; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--bg-panel); color: var(--text-main); margin-bottom: 1rem;
+    }
+    .nodes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; }
+    .node-card {
+      background: var(--bg-panel); border: 1px solid var(--border); border-radius: 12px;
+      padding: 1rem; cursor: pointer;
+    }
+    .node-card:hover { border-color: var(--neon-cyan); }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">🌴 GTA VI WORLD</div>
+    <!-- Cambia PEGA_AQUI_TU_ENLACE_DE_YOUTUBE por el enlace real de tu canal o Short -->
+    <a href="https://www.youtube.com/@GTAVIWorld_es" target="_blank" rel="noopener" class="btn btn-yt">▶ Ver Canal / Shorts</a>
+  </header>
+
+  <main class="workspace">
+    <section class="map-panel">
+      <div class="map-toolbar" id="catPills"></div>
+      <div class="map-viewport" id="mapViewport">
+        <img src="assets/mapa-leonida.jpg" alt="Mapa" class="map-bg-img" onerror="this.style.display='none'" />
+      </div>
+      <div class="map-footer-bar">
+        <span>Clic en un pin para ver detalles</span>
+        <span id="coordHelper">Doble clic en el mapa para ver coordenadas (X, Y)</span>
+      </div>
+    </section>
+
+    <aside class="inspector-panel" id="inspectorPanel">
+      <p style="color: var(--text-muted);">Cargando datos...</p>
+    </aside>
+  </main>
+
+  <section class="catalog-section">
+    <input type="text" id="searchInput" class="search-bar" placeholder="Buscar por título, zona o descripción..." />
+    <div class="nodes-grid" id="nodesGrid"></div>
+  </section>
+
+  <script>
+    let db = { categorias: [], nodos: [] };
+    let activeCat = 'all';
+    let selectedNodeId = null;
+
+    async function initApp() {
+      try {
+        const res = await fetch('data/leonida_db.json');
+        if (!res.ok) throw new Error('No se encontró data/leonida_db.json');
+        db = await res.json();
+        renderCategoryPills();
+        renderMapPins();
+        renderCatalog();
+        if (db.nodos.length > 0) selectNode(db.nodos[0].id);
+      } catch (err) {
+        document.getElementById('inspectorPanel').innerHTML =
+          `<p style="color:#ff2a85;">Error: ${err.message}. Crea primero <strong>data/leonida_db.json</strong> en el repositorio.</p>`;
+      }
+    }
+
+    function getCatInfo(catId) {
+      return db.categorias.find(c => c.id === catId) || { nombre: catId, color: '#00f0ff', icono: '📍' };
+    }
+
+    function renderCategoryPills() {
+      const container = document.getElementById('catPills');
+      const allBtn = `<button class="pill ${activeCat === 'all' ? 'active' : ''}" onclick="setCategory('all')">Todos (${db.nodos.length})</button>`;
+      const catBtns = db.categorias.map(c => {
+        const count = db.nodos.filter(n => n.categoria_id === c.id).length;
+        return `<button class="pill ${activeCat === c.id ? 'active' : ''}" onclick="setCategory('${c.id}')">${c.icono} ${c.nombre} (${count})</button>`;
+      }).join('');
+      container.innerHTML = allBtn + catBtns;
+    }
+
+    function setCategory(catId) {
+      activeCat = catId;
+      renderCategoryPills();
+      renderMapPins();
+      renderCatalog();
+    }
+
+    function renderMapPins() {
+      const viewport = document.getElementById('mapViewport');
+      viewport.querySelectorAll('.map-pin').forEach(p => p.remove());
+      const filtered = activeCat === 'all' ? db.nodos : db.nodos.filter(n => n.categoria_id === activeCat);
+
+      filtered.forEach(node => {
+        const cat = getCatInfo(node.categoria_id);
+        const pin = document.createElement('div');
+        pin.className = `map-pin ${node.id === selectedNodeId ? 'selected' : ''}`;
+        pin.style.left = `${node.coordenadas.x}%`;
+        pin.style.top = `${node.coordenadas.y}%`;
+        pin.style.backgroundColor = cat.color;
+        pin.title = `${node.titulo} (${node.zona})`;
+        pin.textContent = cat.icono;
+        pin.onclick = () => selectNode(node.id);
+        viewport.appendChild(pin);
+      });
+    }
+
+    function selectNode(nodeId) {
+      selectedNodeId = nodeId;
+      renderMapPins();
+      const node = db.nodos.find(n => n.id === nodeId);
+      if (!node) return;
+      const cat = getCatInfo(node.categoria_id);
+      const stepsHtml = (node.guia_paso_a_paso || []).map(s => `<li>${s}</li>`).join('');
+
+      document.getElementById('inspectorPanel').innerHTML = `
+        <img src="${node.imagen}" alt="${node.titulo}" class="inspector-img" onerror="this.style.display='none'" />
+        <div style="font-size:0.8rem; color:var(--neon-cyan); font-weight:700;">${cat.icono} ${cat.nombre} • 📍 ${node.zona}</div>
+        <h2 style="font-size:1.2rem;">${node.titulo}</h2>
+        <p style="font-size:0.88rem; color:var(--text-muted);">${node.descripcion_corta}</p>
+        <div class="cond-grid">
+          <div><span>Horario</span><strong>${node.condiciones.horario}</strong></div>
+          <div><span>Clima</span><strong>${node.condiciones.clima}</strong></div>
+          <div><span>Requisito</span><strong>${node.condiciones.requisito_previo}</strong></div>
+          <div><span>Recompensa</span><strong>${node.recompensa}</strong></div>
+        </div>
+        <div>
+          <strong style="font-size:0.85rem; display:block; margin-bottom:0.3rem;">Guía paso a paso:</strong>
+          <ol class="steps-list">${stepsHtml}</ol>
+        </div>
+        ${node.short_url ? `<a href="${node.short_url}" target="_blank" rel="noopener" class="btn btn-yt" style="justify-content:center; margin-top:auto;">▶ Ver clip relacionado</a>` : ''}
+      `;
+    }
+
+    function renderCatalog() {
+      const q = document.getElementById('searchInput').value.toLowerCase();
+      const filtered = db.nodos.filter(n => {
+        const matchCat = activeCat === 'all' || n.categoria_id === activeCat;
+        const matchText = n.titulo.toLowerCase().includes(q) || n.zona.toLowerCase().includes(q) || n.descripcion_corta.toLowerCase().includes(q);
+        return matchCat && matchText;
+      });
+
+      document.getElementById('nodesGrid').innerHTML = filtered.map(n => {
+        const cat = getCatInfo(n.categoria_id);
+        return `
+          <article class="node-card" onclick="selectNode('${n.id}'); window.scrollTo({top: 0, behavior: 'smooth'});">
+            <div style="font-size:0.75rem; color:${cat.color}; font-weight:700;">${cat.icono} ${cat.nombre} • ${n.zona}</div>
+            <h4 style="margin:0.35rem 0;">${n.titulo}</h4>
+            <p style="font-size:0.83rem; color:var(--text-muted);">${n.descripcion_corta}</p>
+          </article>
+        `;
+      }).join('');
+    }
+
+    document.getElementById('mapViewport').addEventListener('dblclick', (e) => {
+      const rect = e.currentTarget.getBoundingClientRect();
+      const x = (((e.clientX - rect.left) / rect.width) * 100).toFixed(1);
+      const y = (((e.clientY - rect.top) / rect.height) * 100).toFixed(1);
+      document.getElementById('coordHelper').innerHTML = `<strong style="color:var(--neon-cyan);">Coordenadas: "x": ${x}, "y": ${y}</strong>`;
+    });
+
+    document.getElementById('searchInput').addEventListener('input', renderCatalog);
+    initApp();
+  </script>
+</body>
+</html>
