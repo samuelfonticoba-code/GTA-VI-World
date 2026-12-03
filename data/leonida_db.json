@@ -12,7 +12,7 @@
       "titulo": "Vice Regal",
       "categoria_id": "mision",
       "zona": "Washington Beach, Vice Beach",
-      "coordenadas": { "x": 88.2, "y": 12.6 },
+      "coordenadas": { "x": 71.4, "y": 53.0 },
       "imagen": "assets/mapa-leonida.jpg",
       "condiciones": {
         "horario": "Según registro del mapa",
@@ -26,7 +26,7 @@
       "titulo": "Akoya Condominium",
       "categoria_id": "mision",
       "zona": "Washington Beach, Vice Beach",
-      "coordenadas": { "x": 89.9, "y": 17.4 },
+      "coordenadas": { "x": 71.7, "y": 53.8 },
       "imagen": "assets/mapa-leonida.jpg",
       "condiciones": {
         "horario": "Según registro del mapa",
@@ -40,7 +40,7 @@
       "titulo": "Sherry Frontenac Oceanfront Hotel",
       "categoria_id": "mision",
       "zona": "Washington Beach, Vice Beach",
-      "coordenadas": { "x": 91.0, "y": 19.3 },
+      "coordenadas": { "x": 71.9, "y": 54.4 },
       "imagen": "assets/mapa-leonida.jpg",
       "condiciones": {
         "horario": "Según registro del mapa",
@@ -54,7 +54,7 @@
       "titulo": "Jade Ocean Condos",
       "categoria_id": "mision",
       "zona": "Washington Beach, Vice Beach",
-      "coordenadas": { "x": 92.7, "y": 20.8 },
+      "coordenadas": { "x": 72.2, "y": 55.1 },
       "imagen": "assets/mapa-leonida.jpg",
       "condiciones": {
         "horario": "Según registro del mapa",
@@ -68,7 +68,7 @@
       "titulo": "Albany Hotel",
       "categoria_id": "mision",
       "zona": "Washington Beach, Vice Beach",
-      "coordenadas": { "x": 99.8, "y": 40.4 },
+      "coordenadas": { "x": 72.5, "y": 55.9 },
       "imagen": "assets/mapa-leonida.jpg",
       "condiciones": {
         "horario": "Según registro del mapa",
@@ -82,7 +82,7 @@
       "titulo": "Y Vice City",
       "categoria_id": "mision",
       "zona": "Washington Beach, Vice Beach",
-      "coordenadas": { "x": 99.6, "y": 46.8 },
+      "coordenadas": { "x": 72.8, "y": 56.7 },
       "imagen": "assets/mapa-leonida.jpg",
       "condiciones": {
         "horario": "Según registro del mapa",
@@ -96,7 +96,7 @@
       "titulo": "Crystal",
       "categoria_id": "mision",
       "zona": "Ocean Beach, Vice Beach",
-      "coordenadas": { "x": 100.0, "y": 53.3 },
+      "coordenadas": { "x": 73.0, "y": 57.5 },
       "imagen": "assets/mapa-leonida.jpg",
       "condiciones": {
         "horario": "Según registro del mapa",
@@ -110,7 +110,7 @@
       "titulo": "Sachem",
       "categoria_id": "mision",
       "zona": "Ocean Beach, Vice Beach",
-      "coordenadas": { "x": 99.4, "y": 55.5 },
+      "coordenadas": { "x": 73.2, "y": 58.3 },
       "imagen": "assets/mapa-leonida.jpg",
       "condiciones": {
         "horario": "Según registro del mapa",
@@ -124,7 +124,7 @@
       "titulo": "The Atoll",
       "categoria_id": "mision",
       "zona": "Ocean Beach, Vice Beach",
-      "coordenadas": { "x": 99.3, "y": 59.5 },
+      "coordenadas": { "x": 73.4, "y": 59.1 },
       "imagen": "assets/mapa-leonida.jpg",
       "condiciones": {
         "horario": "Según registro del mapa",
@@ -138,7 +138,7 @@
       "titulo": "Bayfront Heights",
       "categoria_id": "mision",
       "zona": "Ocean Beach, Vice Beach",
-      "coordenadas": { "x": 100.0, "y": 62.6 },
+      "coordenadas": { "x": 73.6, "y": 59.9 },
       "imagen": "assets/mapa-leonida.jpg",
       "condiciones": {
         "horario": "Según registro del mapa",
@@ -152,7 +152,7 @@
       "titulo": "Dominion Hotel",
       "categoria_id": "mision",
       "zona": "Shore Dr, Ocean Beach, Vice Beach",
-      "coordenadas": { "x": 100.0, "y": 66.1 },
+      "coordenadas": { "x": 73.7, "y": 60.8 },
       "imagen": "assets/mapa-leonida.jpg",
       "condiciones": {
         "horario": "Según registro del mapa",
@@ -166,7 +166,7 @@
       "titulo": "Ocean View Hotel",
       "categoria_id": "mision",
       "zona": "Shore Dr, Ocean Beach, Vice Beach",
-      "coordenadas": { "x": 100.0, "y": 73.9 },
+      "coordenadas": { "x": 73.8, "y": 61.7 },
       "imagen": "assets/mapa-leonida.jpg",
       "condiciones": {
         "horario": "Según registro del mapa",
@@ -180,7 +180,7 @@
       "titulo": "Bobby Hurricane's",
       "categoria_id": "coleccionable",
       "zona": "Shore Dr, Ocean Beach, Vice Beach",
-      "coordenadas": { "x": 100.0, "y": 80.6 },
+      "coordenadas": { "x": 73.8, "y": 62.6 },
       "imagen": "assets/mapa-leonida.jpg",
       "condiciones": {
         "horario": "Según registro del mapa",
@@ -194,7 +194,7 @@
       "titulo": "Vice Museum of Art",
       "categoria_id": "easter-egg",
       "zona": "Ocean Beach, Vice Beach",
-      "coordenadas": { "x": 96.4, "y": 50.2 },
+      "coordenadas": { "x": 70.6, "y": 58.6 },
       "imagen": "assets/mapa-leonida.jpg",
       "condiciones": {
         "horario": "Según registro del mapa",
@@ -208,7 +208,7 @@
       "titulo": "Firefly Plaza",
       "categoria_id": "easter-egg",
       "zona": "Vice Beach",
-      "coordenadas": { "x": 94.1, "y": 45.0 },
+      "coordenadas": { "x": 70.2, "y": 57.2 },
       "imagen": "assets/mapa-leonida.jpg",
       "condiciones": {
         "horario": "Según registro del mapa",
@@ -222,7 +222,7 @@
       "titulo": "4937 E Hwy 98",
       "categoria_id": "coleccionable",
       "zona": "Port Gellhorn",
-      "coordenadas": { "x": 10.0, "y": 10.0 },
+      "coordenadas": { "x": 21.4, "y": 27.2 },
       "imagen": "assets/mapa-leonida.jpg",
       "condiciones": {
         "horario": "Según registro del mapa",
@@ -236,7 +236,7 @@
       "titulo": "Pelican Harbor Marina",
       "categoria_id": "easter-egg",
       "zona": "Vice Beach",
-      "coordenadas": { "x": 85.4, "y": 43.3 },
+      "coordenadas": { "x": 69.2, "y": 54.8 },
       "imagen": "assets/mapa-leonida.jpg",
       "condiciones": {
         "horario": "Según registro del mapa",
@@ -250,7 +250,7 @@
       "titulo": "Vice Beach Welcome Mural",
       "categoria_id": "easter-egg",
       "zona": "Vice Beach",
-      "coordenadas": { "x": 87.9, "y": 42.1 },
+      "coordenadas": { "x": 69.8, "y": 53.6 },
       "imagen": "assets/mapa-leonida.jpg",
       "condiciones": {
         "horario": "Según registro del mapa",
