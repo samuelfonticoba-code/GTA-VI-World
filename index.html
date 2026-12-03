@@ -61,12 +61,11 @@
       line-height: 1.08;
     }
 
-    /* DOS MARCAS DE AGUA MUY CLARAS Y APAGADAS */
     .ambient-layer {
       position: fixed;
       inset: 0;
       pointer-events: none;
-      z-index: 0;
+      z-index: -1;
       overflow: hidden;
     }
 
@@ -77,6 +76,7 @@
       width: 360px;
       height: 360px;
       opacity: 0.045;
+      pointer-events: none;
       transition: opacity 0.5s var(--ease-smooth), transform 0.6s var(--ease-smooth);
     }
 
@@ -87,10 +87,10 @@
       width: 320px;
       height: 320px;
       opacity: 0.045;
+      pointer-events: none;
       transition: opacity 0.5s var(--ease-smooth), transform 0.6s var(--ease-smooth);
     }
 
-    /* ZOOM SUAVE AL SEÑALAR */
     .zoom-hover {
       transition: transform 0.32s var(--ease-smooth), border-color 0.32s var(--ease-smooth), box-shadow 0.32s var(--ease-smooth);
     }
@@ -100,12 +100,11 @@
       box-shadow: 0 12px 30px var(--accent-soft);
     }
 
-    /* PANTALLA INICIAL: PREGUNTA CON QUIÉN JUEGAS MÁS */
     .char-modal {
       position: fixed;
       inset: 0;
-      z-index: 999;
-      background: rgba(5, 11, 18, 0.94);
+      z-index: 9999;
+      background: rgba(5, 11, 18, 0.95);
       backdrop-filter: blur(16px);
       display: flex;
       flex-direction: column;
@@ -113,15 +112,22 @@
       justify-content: center;
       padding: 1.5rem;
       opacity: 1;
-      transition: opacity 0.45s var(--ease-smooth), visibility 0.45s var(--ease-smooth);
+      transition: opacity 0.35s var(--ease-smooth), visibility 0.35s var(--ease-smooth);
     }
     .char-modal.hidden {
+      display: none;
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
     }
 
-    .modal-header { text-align: center; margin-bottom: 1.75rem; max-width: 680px; }
+    .modal-header {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      margin-bottom: 1.75rem;
+      max-width: 680px;
+    }
     .modal-header span {
       color: var(--accent);
       font-weight: 800;
@@ -135,6 +141,8 @@
     }
 
     .char-grid {
+      position: relative;
+      z-index: 2;
       display: grid;
       grid-template-columns: repeat(2, minmax(260px, 370px));
       gap: 1.5rem;
@@ -145,12 +153,14 @@
 
     .char-card {
       position: relative;
+      z-index: 3;
       height: 400px;
       border-radius: var(--radius-ui);
       overflow: hidden;
       border: 2px solid var(--border);
       cursor: pointer;
       background: #0d1d2b;
+      user-select: none;
       transition: transform 0.38s var(--ease-smooth), border-color 0.38s var(--ease-smooth), box-shadow 0.38s var(--ease-smooth);
     }
     .char-card:hover {
@@ -162,6 +172,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      pointer-events: none;
       transition: transform 0.5s var(--ease-smooth);
     }
     .char-card:hover img { transform: scale(1.07); }
@@ -174,11 +185,11 @@
       flex-direction: column;
       justify-content: flex-end;
       padding: 1.4rem;
+      pointer-events: none;
     }
     .char-card h2 { font-size: 2.1rem; }
     .char-card p { font-size: 0.9rem; color: var(--text-soft); margin-top: 0.25rem; }
 
-    /* NAVBAR */
     .navbar {
       position: sticky;
       top: 0;
@@ -251,7 +262,6 @@
 
     .container { position: relative; z-index: 1; max-width: 1340px; margin: 0 auto; padding: 1.5rem; }
 
-    /* BANNER PRINCIPAL DEL CANAL CON COLOR DEL PERSONAJE */
     .hero-box {
       position: relative;
       border-radius: var(--radius-ui);
@@ -322,7 +332,6 @@
     .glass-card h3 { font-size: 1.15rem; margin-bottom: 0.2rem; }
     .glass-card p { font-size: 0.84rem; color: var(--text-soft); }
 
-    /* SECCIONES */
     .sec-header { margin-bottom: 1.2rem; }
     .sec-eyebrow {
       font-size: 0.78rem;
@@ -334,7 +343,6 @@
     }
     .sec-title { font-size: clamp(1.75rem, 3.5vw, 2.5rem); }
 
-    /* MAPA CON FONDO AZUL FIJO PARA EVITAR SALTOS BRUSCOS AL MOVERSE */
     .map-section { margin-bottom: 2.5rem; }
     .workspace {
       display: grid;
@@ -392,7 +400,6 @@
       cursor: pointer;
     }
 
-    /* Fondo azul continuo para que al desplazar la imagen del mapa no se corte con huecos oscuros */
     .map-viewport {
       position: relative;
       width: 100%;
@@ -443,7 +450,6 @@
       box-shadow: 0 0 18px #ffffff;
     }
 
-    /* NOTA FLOTANTE EN LETRAS BLANCAS AL SEÑALAR UN LUGAR */
     .hover-callout {
       position: absolute;
       left: 14px;
@@ -479,7 +485,6 @@
       gap: 0.5rem;
     }
 
-    /* INSPECTOR DERECHO */
     .inspector {
       background: var(--bg-surface);
       backdrop-filter: blur(16px);
@@ -521,39 +526,190 @@
 </head>
 <body class="theme-jason">
 
-  <!-- DOS MARCAS DE AGUA MUY SUAVES Y APAGADAS -->
   <div class="ambient-layer">
     <div class="watermark-one" id="watermarkOne"></div>
     <div class="watermark-two" id="watermarkTwo"></div>
   </div>
 
-  <!-- MODAL INICIAL -->
   <div class="char-modal" id="charModal">
     <div class="modal-header">
       <span>GTA VI World</span>
       <h1>¿Con quién juegas más en GTA?</h1>
     </div>
     <div class="char-grid">
-      <div class="char-card" onclick="selectCharacter('jason')">
+      <button type="button" class="char-card" onclick="selectCharacter('jason')">
         <img src="assets/jason-hero.jpg" alt="Jason" onerror="this.style.display='none'" />
         <div class="char-overlay">
           <h2>Jason</h2>
           <p>Elijo a Jason como protagonista principal.</p>
         </div>
-      </div>
+      </button>
 
-      <div class="char-card" onclick="selectCharacter('lucia')">
+      <button type="button" class="char-card" onclick="selectCharacter('lucia')">
         <img src="assets/lucia-hero.jpg" alt="Lucia" onerror="this.style.display='none'" />
         <div class="char-overlay">
           <h2>Lucia</h2>
           <p>Elijo a Lucia como protagonista principal.</p>
         </div>
-      </div>
+      </button>
     </div>
   </div>
 
-  <!-- NAVBAR -->
   <nav class="navbar">
     <div class="nav-inner">
       <a href="#" class="brand-logo">
-        <img src="assets
+        <img src="assets/logo.jpg" alt="GTA VI World" onerror="this.src='assets/logo.png'; this.onerror=null;" />
+        <span class="brand-title">GTA VI WORLD</span>
+      </a>
+      <div class="nav-links">
+        <a href="#mapa-interactivo">Mapa Leonida</a>
+        <a href="#resumen-zona">Datos del Punto</a>
+      </div>
+      <div class="nav-right">
+        <button type="button" class="switch-char-btn zoom-hover" onclick="toggleCharacterDirect()" id="switchCharBtn">
+          Pensándolo mejor, con Lucia
+        </button>
+        <a href="https://www.youtube.com/@GTAVIWorld_es" target="_blank" rel="noopener" class="btn-yt-nav zoom-hover">
+          YouTube
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+
+    <section class="hero-box">
+      <img src="assets/jason-hero.jpg" alt="Banner del canal" class="hero-bg" id="heroPersonaImg" onerror="this.style.display='none'" />
+      <div class="hero-tint"></div>
+
+      <div class="hero-persona-banner" id="heroPersonaText">
+        <span>Elegiste a Jason</span>
+        <h2>GTA VI World • Leonida</h2>
+      </div>
+
+      <div class="hero-cards">
+        <a href="#mapa-interactivo" onclick="setCategory('easter-egg')" class="glass-card zoom-hover">
+          <h3>Easter Eggs</h3>
+          <p>Puntos destacados en Leonida</p>
+        </a>
+        <a href="#mapa-interactivo" onclick="setCategory('mision')" class="glass-card zoom-hover">
+          <h3>Puntos Clave</h3>
+          <p>Lugares registrados en el JSON</p>
+        </a>
+        <a href="#mapa-interactivo" onclick="setCategory('all')" class="glass-card zoom-hover">
+          <h3>Mapa</h3>
+          <p>Explora el mapa sobre fondo azul</p>
+        </a>
+        <a href="#resumen-zona" class="glass-card zoom-hover">
+          <h3>Ficha del Lugar</h3>
+          <p>Zona, referencia y etiquetas</p>
+        </a>
+      </div>
+    </section>
+
+    <section id="mapa-interactivo" class="map-section">
+      <div class="sec-header">
+        <span class="sec-eyebrow" id="mapColorEyebrow">Azul cian: enfoque técnico y de calle de Jason</span>
+        <h2 class="sec-title">Mapa de Leonida</h2>
+      </div>
+
+      <div class="workspace">
+        <div class="map-box">
+          <div class="map-header-bar">
+            <div class="cat-pills" id="catPills"></div>
+            <div class="zoom-controls">
+              <button type="button" class="zoom-btn zoom-hover" onclick="changeZoom(0.25)" title="Acercar">+</button>
+              <button type="button" class="zoom-btn zoom-hover" onclick="changeZoom(-0.25)" title="Alejar">−</button>
+              <button type="button" class="zoom-btn zoom-hover" onclick="resetZoom()" title="Restablecer">⟲</button>
+            </div>
+          </div>
+
+          <div class="map-viewport" id="mapViewport">
+            <div class="map-stage" id="mapStage">
+              <img src="assets/mapa-leonida.jpg" alt="Mapa de Leonida" class="map-img"
+                   onerror="if(!this.dataset.triedPng){this.dataset.triedPng='1';this.src='assets/mapa-leonida.png';}else{this.style.display='none';}" />
+            </div>
+
+            <div class="hover-callout" id="hoverCallout"></div>
+          </div>
+
+          <div class="map-bottom">
+            <span id="zoomLabel">Zoom: 100% • Arrastra sobre el fondo azul</span>
+            <span id="coordHelper">Doble clic para ver coordenadas (X, Y)</span>
+          </div>
+        </div>
+
+        <aside class="inspector" id="resumen-zona">
+          <p style="color: var(--text-soft);">Cargando datos del JSON...</p>
+        </aside>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    let db = { categorias: [], nodos: [] };
+    let activeChar = 'jason';
+    let activeCat = 'all';
+    let selectedNodeId = null;
+    let scale = 1, panX = 0, panY = 0, isDragging = false, startX = 0, startY = 0;
+
+    const CHARACTER_META = {
+      jason: {
+        eyebrow: 'Elegiste a Jason',
+        title: 'GTA VI World • Leonida',
+        switchLabel: 'Pensándolo mejor, con Lucia',
+        colorMeaning: 'El azul cian representa la línea técnica, directa y callejera asociada a Jason en el portal.',
+        wmOne: `<svg viewBox="0 0 200 200" fill="none" stroke="#00d8ff" stroke-width="2"><circle cx="100" cy="100" r="78"/><line x1="100" y1="10" x2="100" y2="190"/><line x1="10" y1="100" x2="190" y2="100"/></svg>`,
+        wmTwo: `<svg viewBox="0 0 200 200" fill="none" stroke="#00d8ff" stroke-width="2"><rect x="28" y="28" width="144" height="144" rx="22"/><circle cx="100" cy="100" r="36"/></svg>`
+      },
+      lucia: {
+        eyebrow: 'Elegiste a Lucia',
+        title: 'GTA VI World • Leonida',
+        switchLabel: 'Pensándolo mejor, con Jason',
+        colorMeaning: 'El rosa neón representa el pulso de Vice City, el calor caribeño y la presencia de Lucia.',
+        wmOne: `<svg viewBox="0 0 200 200" fill="#ff2e93"><path d="M96 188 Q100 122 114 76 Q84 62 56 76 Q80 52 110 64 Q94 32 66 30 Q100 24 118 56 Q142 28 172 38 Q144 45 124 66 Q158 66 178 88 Q148 78 122 76 Q108 124 104 188 Z"/></svg>`,
+        wmTwo: `<svg viewBox="0 0 200 200" fill="none" stroke="#ff2e93" stroke-width="2.5"><circle cx="100" cy="100" r="72"/><circle cx="100" cy="100" r="42"/></svg>`
+      }
+    };
+
+    function selectCharacter(char) {
+      activeChar = char === 'lucia' ? 'lucia' : 'jason';
+      const meta = CHARACTER_META[activeChar];
+
+      document.body.className = `theme-${activeChar}`;
+      const modal = document.getElementById('charModal');
+      if (modal) modal.classList.add('hidden');
+
+      const wm1 = document.getElementById('watermarkOne');
+      const wm2 = document.getElementById('watermarkTwo');
+      if (wm1) wm1.innerHTML = meta.wmOne;
+      if (wm2) wm2.innerHTML = meta.wmTwo;
+
+      const heroImg = document.getElementById('heroPersonaImg');
+      if (heroImg) heroImg.src = `assets/${activeChar}-hero.jpg`;
+
+      const heroText = document.getElementById('heroPersonaText');
+      if (heroText) heroText.innerHTML = `<span>${meta.eyebrow}</span><h2>${meta.title}</h2>`;
+
+      const switchBtn = document.getElementById('switchCharBtn');
+      if (switchBtn) switchBtn.textContent = meta.switchLabel;
+
+      const mapEyebrow = document.getElementById('mapColorEyebrow');
+      if (mapEyebrow) mapEyebrow.textContent = meta.colorMeaning;
+
+      if (selectedNodeId) selectNode(selectedNodeId);
+    }
+
+    function toggleCharacterDirect() {
+      selectCharacter(activeChar === 'jason' ? 'lucia' : 'jason');
+    }
+
+    async function initApp() {
+      document.getElementById('watermarkOne').innerHTML = CHARACTER_META.jason.wmOne;
+      document.getElementById('watermarkTwo').innerHTML = CHARACTER_META.jason.wmTwo;
+      document.getElementById('charModal').classList.remove('hidden');
+
+      try {
+        const res = await fetch('data/leonida_db.json');
+        if (!res.
