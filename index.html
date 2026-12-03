@@ -3,118 +3,415 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GTA VI World | Mapa Interactivo y Base de Datos</title>
+  <title>GTA VI World | Mapa Interactivo, Guías y Clips Virales</title>
+  <meta name="description" content="Portal interactivo de GTA VI: mapa de Leonida con zoom, guías de misiones, easter eggs y clips virales." />
+
   <style>
     :root {
-      --bg-dark: #070911;
-      --bg-panel: #101423;
-      --bg-card: #151b2e;
+      --bg-body: #09080f;
+      --bg-surface: #12101c;
+      --bg-card: #181526;
       --neon-pink: #ff2a85;
       --neon-cyan: #00f0ff;
+      --neon-amber: #ffaa00;
+      --neon-green: #10b981;
       --text-main: #f8fafc;
-      --text-muted: #94a3b8;
+      --text-muted: #9ca3af;
       --border: rgba(255, 255, 255, 0.09);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
-    body { background: var(--bg-dark); color: var(--text-main); line-height: 1.5; }
-    .topbar {
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-      padding: 0.9rem 1.5rem; background: var(--bg-panel); border-bottom: 1px solid var(--border); gap: 1rem;
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg-body); color: var(--text-main); line-height: 1.55; }
+
+    /* 1. NAVBAR SUPERIOR (Estilo portal editorial) */
+    .navbar {
+      position: sticky; top: 0; z-index: 200;
+      background: rgba(9, 8, 15, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.75rem 1.5rem;
     }
-    .brand { font-weight: 800; font-size: 1.2rem; }
-    .btn {
-      padding: 0.55rem 1rem; border-radius: 8px; font-weight: 700; font-size: 0.85rem;
-      text-decoration: none; cursor: pointer; border: none; display: inline-flex; align-items: center; gap: 0.4rem;
+
+    .nav-inner {
+      max-width: 1320px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
     }
-    .btn-yt { background: var(--neon-pink); color: #fff; }
+
+    .brand-group { display: flex; align-items: center; gap: 1.5rem; }
+
+    .brand-logo {
+      display: flex; align-items: center; gap: 0.65rem;
+      text-decoration: none; color: #fff; font-weight: 900; font-size: 1.15rem; letter-spacing: 0.03em;
+    }
+
+    .brand-logo img {
+      width: 38px; height: 38px; border-radius: 50%; object-fit: cover;
+      border: 2px solid var(--neon-pink);
+    }
+
+    .brand-logo span em {
+      font-style: normal;
+      background: linear-gradient(90deg, var(--neon-pink), var(--neon-amber));
+      padding: 0.1rem 0.45rem; border-radius: 5px; font-size: 0.95rem;
+    }
+
+    .nav-links { display: flex; gap: 1.25rem; flex-wrap: wrap; }
+    .nav-links a {
+      color: var(--text-muted); text-decoration: none; font-size: 0.9rem; font-weight: 600; transition: 0.15s;
+    }
+    .nav-links a:hover { color: #fff; }
+
+    .nav-right { display: flex; align-items: center; gap: 0.75rem; }
+
+    .nav-search {
+      display: flex; align-items: center; gap: 0.5rem;
+      background: rgba(255,255,255,0.06); border: 1px solid var(--border);
+      border-radius: 8px; padding: 0.4rem 0.75rem; color: var(--text-muted);
+    }
+    .nav-search input {
+      background: transparent; border: none; color: #fff; font-size: 0.85rem; width: 150px; outline: none;
+    }
+    .kbd-hint {
+      font-size: 0.7rem; background: rgba(255,255,255,0.1); padding: 0.1rem 0.4rem; border-radius: 4px;
+    }
+
+    .btn-yt-nav {
+      background: var(--neon-pink); color: #fff; text-decoration: none;
+      padding: 0.48rem 0.95rem; border-radius: 8px; font-weight: 700; font-size: 0.85rem;
+    }
+
+    .container { max-width: 1320px; margin: 0 auto; padding: 1.5rem; }
+
+    /* 2. HERO BANNER CON 4 TARJETAS TRANSLÚCIDAS */
+    .hero-box {
+      position: relative; border-radius: 18px; overflow: hidden;
+      min-height: 230px; display: flex; align-items: flex-end;
+      padding: 1.5rem; border: 1px solid var(--border);
+      background: linear-gradient(135deg, #1f1035, #3a1238, #0f2537);
+      margin-bottom: 2.75rem;
+    }
+
+    .hero-bg {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; opacity: 0.55; z-index: 0;
+    }
+
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(9,8,15,0.2) 0%, rgba(9,8,15,0.85) 100%);
+      z-index: 1;
+    }
+
+    .hero-cards {
+      position: relative; z-index: 2; width: 100%;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem;
+    }
+
+    .glass-card {
+      background: rgba(18, 16, 28, 0.72);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 12px; padding: 1.1rem 1.25rem;
+      text-decoration: none; color: #fff; transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+
+    .glass-card:hover { transform: translateY(-3px); border-color: var(--neon-cyan); }
+    .glass-card h3 { font-size: 1rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.03em; margin-bottom: 0.25rem; }
+    .glass-card p { font-size: 0.83rem; color: #cbd5e1; }
+
+    /* ENCABEZADOS DE SECCIÓN */
+    .sec-header { margin-bottom: 1.25rem; }
+    .sec-eyebrow {
+      font-size: 0.75rem; font-weight: 800; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--neon-pink); display: block; margin-bottom: 0.2rem;
+    }
+    .sec-title { font-size: clamp(1.5rem, 3vw, 2.1rem); font-weight: 900; text-transform: uppercase; letter-spacing: -0.01em; }
+    .sec-desc { color: var(--text-muted); font-size: 0.95rem; max-width: 720px; margin-top: 0.35rem; }
+
+    /* 3. TARJETAS DESTACADAS (Estilo Guías del Juego) */
+    .featured-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.25rem; margin-bottom: 3rem;
+    }
+
+    .feat-card {
+      position: relative; border-radius: 14px; overflow: hidden; height: 220px;
+      border: 1px solid var(--border); background: var(--bg-card); cursor: pointer;
+      display: flex; flex-direction: column; justify-content: flex-end; padding: 1.25rem;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .feat-card:hover { transform: translateY(-4px); border-color: var(--neon-pink); }
+    .feat-card img {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.55; z-index: 0;
+    }
+    .feat-card::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(180deg, transparent 20%, rgba(9,8,15,0.95) 100%); z-index: 1;
+    }
+    .feat-badge {
+      position: absolute; top: 0.9rem; right: 0.9rem; z-index: 2;
+      font-size: 0.72rem; font-weight: 900; text-transform: uppercase;
+      padding: 0.25rem 0.65rem; border-radius: 6px; color: #05070e;
+    }
+    .feat-info { position: relative; z-index: 2; }
+    .feat-info h4 { font-size: 1.15rem; font-weight: 800; margin-bottom: 0.2rem; }
+    .feat-info span { font-size: 0.82rem; color: var(--text-muted); }
+
+    /* 4. SECCIÓN MAPA INTERACTIVO CON ZOOM + INSPECTOR */
+    .map-section { margin-bottom: 3.25rem; }
     .workspace {
-      display: grid; grid-template-columns: 1.4fr 1fr; gap: 1.25rem;
-      padding: 1.25rem 1.5rem; max-width: 1350px; margin: 0 auto;
+      display: grid; grid-template-columns: 1.45fr 1fr; gap: 1.25rem; align-items: start;
     }
-    @media (max-width: 900px) { .workspace { grid-template-columns: 1fr; } }
-    .map-panel, .inspector-panel {
-      background: var(--bg-panel); border: 1px solid var(--border); border-radius: 14px; overflow: hidden;
+    @media (max-width: 960px) { .workspace { grid-template-columns: 1fr; } }
+
+    .map-box {
+      background: var(--bg-surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden;
     }
-    .map-toolbar { padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+    .map-controls-bar {
+      padding: 0.75rem 1rem; border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;
+    }
+
+    .cat-pills { display: flex; flex-wrap: wrap; gap: 0.4rem; }
     .pill {
-      padding: 0.35rem 0.75rem; border-radius: 999px; font-size: 0.78rem; font-weight: 600;
+      padding: 0.35rem 0.75rem; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
       background: rgba(255,255,255,0.05); color: var(--text-muted); border: 1px solid var(--border); cursor: pointer;
     }
     .pill.active { background: var(--neon-cyan); color: #05070e; border-color: var(--neon-cyan); }
+
+    .zoom-controls { display: flex; gap: 0.35rem; }
+    .zoom-btn {
+      background: rgba(255,255,255,0.08); color: #fff; border: 1px solid var(--border);
+      width: 30px; height: 30px; border-radius: 6px; font-weight: 800; cursor: pointer;
+    }
+    .zoom-btn:hover { border-color: var(--neon-cyan); color: var(--neon-cyan); }
+
     .map-viewport {
-      position: relative; width: 100%; aspect-ratio: 16 / 10; min-height: 360px;
-      background-color: #0b1324;
+      position: relative; width: 100%; aspect-ratio: 16 / 10; min-height: 410px;
+      background-color: #0b1222;
       background-image: linear-gradient(rgba(0, 240, 255, 0.06) 1px, transparent 1px),
                         linear-gradient(90deg, rgba(0, 240, 255, 0.06) 1px, transparent 1px);
       background-size: 32px 32px;
+      overflow: hidden; cursor: grab;
     }
-    .map-bg-img { width: 100%; height: 100%; object-fit: cover; opacity: 0.8; display: block; }
+    .map-viewport:active { cursor: grabbing; }
+
+    .map-stage {
+      position: relative; width: 100%; height: 100%;
+      transform-origin: center center;
+      transition: transform 0.12s ease-out;
+    }
+
+    .map-img {
+      width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none;
+    }
+
     .map-pin {
-      position: absolute; transform: translate(-50%, -50%); width: 30px; height: 30px;
-      border-radius: 50%; display: flex; align-items: center; justify-content: center;
-      cursor: pointer; border: 2px solid #fff; box-shadow: 0 0 12px rgba(0,0,0,0.8); z-index: 10;
+      position: absolute; transform: translate(-50%, -50%);
+      width: 30px; height: 30px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.85rem; cursor: pointer; border: 2px solid #fff;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.85); z-index: 10;
     }
-    .map-pin.selected { transform: translate(-50%, -50%) scale(1.25); z-index: 20; }
-    .map-footer-bar {
-      padding: 0.6rem 1rem; background: rgba(0,0,0,0.3); border-top: 1px solid var(--border);
+    .map-pin.selected { transform: translate(-50%, -50%) scale(1.3); z-index: 20; box-shadow: 0 0 16px var(--neon-cyan); }
+
+    .map-bottom {
+      padding: 0.6rem 1rem; background: rgba(0,0,0,0.35); border-top: 1px solid var(--border);
       font-size: 0.78rem; color: var(--text-muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;
     }
-    .inspector-panel { padding: 1.25rem; display: flex; flex-direction: column; gap: 0.85rem; }
-    .inspector-img { width: 100%; height: 185px; object-fit: cover; border-radius: 10px; background: #0a0e1a; }
-    .cond-grid {
+
+    /* Panel Inspector Derecho */
+    .inspector {
+      background: var(--bg-surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 1.25rem; display: flex; flex-direction: column; gap: 0.9rem;
+    }
+    .inspector-cover {
+      width: 100%; height: 195px; object-fit: cover; border-radius: 10px; background: #0a0912; border: 1px solid var(--border);
+    }
+    .meta-grid {
       display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;
-      background: var(--bg-card); padding: 0.75rem; border-radius: 8px; font-size: 0.82rem;
+      background: var(--bg-card); padding: 0.75rem; border-radius: 10px; font-size: 0.82rem;
     }
-    .cond-grid span { display: block; color: var(--text-muted); font-size: 0.72rem; }
-    .steps-list { padding-left: 1.2rem; font-size: 0.88rem; color: #cbd5e1; }
-    .steps-list li { margin-bottom: 0.3rem; }
-    .catalog-section { max-width: 1350px; margin: 0 auto 3rem; padding: 0 1.5rem; }
-    .search-bar {
-      width: 100%; padding: 0.75rem 1rem; border-radius: 10px; border: 1px solid var(--border);
-      background: var(--bg-panel); color: var(--text-main); margin-bottom: 1rem;
+    .meta-grid span { display: block; color: var(--text-muted); font-size: 0.72rem; }
+    .steps-list { padding-left: 1.2rem; font-size: 0.88rem; color: #d1d5db; }
+    .steps-list li { margin-bottom: 0.35rem; }
+
+    .btn-clip {
+      display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+      background: linear-gradient(135deg, var(--neon-pink), #d91b6c);
+      color: #fff; text-decoration: none; font-weight: 800; padding: 0.75rem; border-radius: 10px;
     }
-    .nodes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; }
-    .node-card {
-      background: var(--bg-panel); border: 1px solid var(--border); border-radius: 12px;
-      padding: 1rem; cursor: pointer;
+
+    /* 5. SECCIÓN DE CLIPS Y SHORTS DE STREAMERS */
+    .clips-section { margin-bottom: 3rem; }
+    .clips-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.15rem;
     }
-    .node-card:hover { border-color: var(--neon-cyan); }
+    .clip-card {
+      background: var(--bg-surface); border: 1px solid var(--border); border-radius: 14px;
+      overflow: hidden; display: flex; flex-direction: column; transition: 0.2s;
+    }
+    .clip-card:hover { border-color: var(--neon-cyan); transform: translateY(-3px); }
+    .clip-thumb {
+      position: relative; height: 165px; background: #0d0c18; overflow: hidden;
+    }
+    .clip-thumb img { width: 100%; height: 100%; object-fit: cover; opacity: 0.8; }
+    .play-badge {
+      position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+      background: rgba(0,0,0,0.3); font-size: 2rem; color: #fff;
+    }
+    .clip-body { padding: 1rem; flex: 1; display: flex; flex-direction: column; gap: 0.45rem; }
+    .clip-body h4 { font-size: 0.98rem; }
+    .clip-body p { font-size: 0.82rem; color: var(--text-muted); flex: 1; }
+    .clip-link {
+      color: var(--neon-cyan); font-weight: 700; font-size: 0.84rem; text-decoration: none; margin-top: 0.4rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--border); padding: 2rem 1.5rem; text-align: center;
+      color: var(--text-muted); font-size: 0.85rem;
+    }
   </style>
 </head>
 <body>
 
-  <header class="topbar">
-    <div class="brand">🌴 GTA VI WORLD</div>
-    <!-- Cambia PEGA_AQUI_TU_ENLACE_DE_YOUTUBE por el enlace real de tu canal o Short -->
-    <a href="https://www.youtube.com/@GTAVIWorld_es" target="_blank" rel="noopener" class="btn btn-yt">▶ Ver Canal / Shorts</a>
-  </header>
-
-  <main class="workspace">
-    <section class="map-panel">
-      <div class="map-toolbar" id="catPills"></div>
-      <div class="map-viewport" id="mapViewport">
-        <img src="assets/mapa-leonida.jpg" alt="Mapa" class="map-bg-img" onerror="this.style.display='none'" />
+  <!-- 1. BARRA SUPERIOR CON LOGO DEL CANAL -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <div class="brand-group">
+        <a href="#" class="brand-logo">
+          <img src="assets/logo.jpg" alt="Logo GTA VI World" onerror="this.src='assets/logo.png'; this.onerror=null;" />
+          <span>GTA <em>VI</em> WORLD</span>
+        </a>
+        <div class="nav-links">
+          <a href="#destacados">Lo destacado</a>
+          <a href="#mapa-interactivo">Mapa Leonida</a>
+          <a href="#clips-virales">Clips y Shorts</a>
+        </div>
       </div>
-      <div class="map-footer-bar">
-        <span>Clic en un pin para ver detalles</span>
-        <span id="coordHelper">Doble clic en el mapa para ver coordenadas (X, Y)</span>
+
+      <div class="nav-right">
+        <div class="nav-search">
+          <span>🔍</span>
+          <input type="text" id="globalSearch" placeholder="Buscar secreto o zona..." />
+          <span class="kbd-hint">Ctrl K</span>
+        </div>
+        <a href="https://www.youtube.com/@GTAVIWorld_es" target="_blank" rel="noopener" class="btn-yt-nav">▶ YouTube</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+
+    <!-- 2. HERO BANNER CON 4 TARJETAS DE ACCESO RÁPIDO -->
+    <section class="hero-box">
+      <img src="assets/hero-banner.jpg" alt="Vice City Leonida" class="hero-bg" onerror="this.style.display='none'" />
+      <div class="hero-overlay"></div>
+      <div class="hero-cards">
+        <a href="#mapa-interactivo" onclick="filterFromHero('easter-egg')" class="glass-card">
+          <h3>🥚 Easter Eggs</h3>
+          <p>Secretos ocultos y referencias verificadas</p>
+        </a>
+        <a href="#mapa-interactivo" onclick="filterFromHero('mision')" class="glass-card">
+          <h3>🎯 Misiones</h3>
+          <p>Rutas óptimas, requisitos y recompensas</p>
+        </a>
+        <a href="#mapa-interactivo" onclick="filterFromHero('all')" class="glass-card">
+          <h3>🗺️ Mapa</h3>
+          <p>Leonida interactivo con zoom y coordenadas</p>
+        </a>
+        <a href="#clips-virales" class="glass-card">
+          <h3>🎬 Clips Virales</h3>
+          <p>Momentos reales de streamers y Shorts</p>
+        </a>
       </div>
     </section>
 
-    <aside class="inspector-panel" id="inspectorPanel">
-      <p style="color: var(--text-muted);">Cargando datos...</p>
-    </aside>
-  </main>
+    <!-- 3. SECCIÓN DESTACADA (Estilo Guías del Juego) -->
+    <section id="destacados">
+      <div class="sec-header">
+        <span class="sec-eyebrow">Ya disponibles</span>
+        <h2 class="sec-title">Guías y Descubrimientos</h2>
+        <p class="sec-desc">Easter eggs, misiones, eventos aleatorios y mecánicas verificadas de Leonida: cada hallazgo conectado con su ubicación en el mapa y su clip.</p>
+      </div>
 
-  <section class="catalog-section">
-    <input type="text" id="searchInput" class="search-bar" placeholder="Buscar por título, zona o descripción..." />
-    <div class="nodes-grid" id="nodesGrid"></div>
-  </section>
+      <div class="featured-grid" id="featuredGrid">
+        <!-- Se llena automáticamente desde leonida_db.json -->
+      </div>
+    </section>
+
+    <!-- 4. MAPA INTERACTIVO CON ZOOM -->
+    <section id="mapa-interactivo" class="map-section">
+      <div class="sec-header">
+        <span class="sec-eyebrow">Exploración Táctica</span>
+        <h2 class="sec-title">Mapa Interactivo de Leonida</h2>
+        <p class="sec-desc">Usa la rueda del ratón o los botones <strong>+ / −</strong> para hacer zoom, arrastra para moverte y haz clic en cualquier marcador para ver su guía.</p>
+      </div>
+
+      <div class="workspace">
+        <div class="map-box">
+          <div class="map-controls-bar">
+            <div class="cat-pills" id="catPills"></div>
+            <div class="zoom-controls">
+              <button class="zoom-btn" onclick="changeZoom(0.25)" title="Acercar">+</button>
+              <button class="zoom-btn" onclick="changeZoom(-0.25)" title="Alejar">−</button>
+              <button class="zoom-btn" onclick="resetZoom()" title="Restablecer">⟲</button>
+            </div>
+          </div>
+
+          <div class="map-viewport" id="mapViewport">
+            <div class="map-stage" id="mapStage">
+              <img src="assets/mapa-leonida.jpg" alt="Mapa de Leonida" class="map-img" id="mapImage"
+                   onerror="if(!this.dataset.triedPng){this.dataset.triedPng='1';this.src='assets/mapa-leonida.png';}else{this.style.display='none';}" />
+            </div>
+          </div>
+
+          <div class="map-bottom">
+            <span id="zoomLabel">Zoom: 100% • Arrastra para mover</span>
+            <span id="coordHelper">Doble clic en el mapa para copiar coordenadas (X, Y)</span>
+          </div>
+        </div>
+
+        <aside class="inspector" id="inspectorPanel">
+          <p style="color: var(--text-muted);">Cargando ficha de descubrimiento...</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 5. SECCIÓN DE CLIPS Y SHORTS DE GTA -->
+    <section id="clips-virales" class="clips-section">
+      <div class="sec-header">
+        <span class="sec-eyebrow">Comunidad & Streamers</span>
+        <h2 class="sec-title">Clips y Shorts Recientes</h2>
+        <p class="sec-desc">Los momentos más sorprendentes descubiertos en directo, recortados y verificados en nuestro canal oficial.</p>
+      </div>
+
+      <div class="clips-grid" id="clipsGrid">
+        <!-- Se llena automáticamente desde leonida_db.json -->
+      </div>
+    </section>
+
+  </div>
+
+  <footer>
+    <p><strong>GTA VI World</strong> • Portal Interactivo de Descubrimientos y Datos de Leonida.</p>
+    <p style="margin-top:0.35rem;">Canal oficial: <a href="https://www.youtube.com/@GTAVIWorld_es" target="_blank" rel="noopener" style="color:var(--neon-cyan);">@GTAVIWorld_es</a></p>
+  </footer>
 
   <script>
     let db = { categorias: [], nodos: [] };
     let activeCat = 'all';
     let selectedNodeId = null;
+
+    // Variables de Zoom y Arrastre del Mapa
+    let scale = 1;
+    let panX = 0;
+    let panY = 0;
+    let isDragging = false;
+    let startX = 0;
+    let startY = 0;
 
     async function initApp() {
       try {
@@ -122,12 +419,13 @@
         if (!res.ok) throw new Error('No se encontró data/leonida_db.json');
         db = await res.json();
         renderCategoryPills();
+        renderFeaturedCards();
         renderMapPins();
-        renderCatalog();
+        renderClipsGrid();
         if (db.nodos.length > 0) selectNode(db.nodos[0].id);
       } catch (err) {
         document.getElementById('inspectorPanel').innerHTML =
-          `<p style="color:#ff2a85;">Error: ${err.message}. Crea primero <strong>data/leonida_db.json</strong> en el repositorio.</p>`;
+          `<p style="color:#ff2a85;">Error: ${err.message}</p>`;
       }
     }
 
@@ -149,13 +447,41 @@
       activeCat = catId;
       renderCategoryPills();
       renderMapPins();
-      renderCatalog();
+      renderClipsGrid();
+    }
+
+    function filterFromHero(catId) {
+      setCategory(catId);
+    }
+
+    function renderFeaturedCards() {
+      const grid = document.getElementById('featuredGrid');
+      const items = db.nodos.slice(0, 3);
+      grid.innerHTML = items.map(n => {
+        const cat = getCatInfo(n.categoria_id);
+        return `
+          <article class="feat-card" onclick="selectNode('${n.id}'); document.getElementById('mapa-interactivo').scrollIntoView({behavior:'smooth'});">
+            <img src="${n.imagen || 'assets/mapa-leonida.jpg'}" alt="${n.titulo}" onerror="this.style.display='none'" />
+            <span class="feat-badge" style="background:${cat.color};">${cat.nombre}</span>
+            <div class="feat-info">
+              <h4>${n.titulo}</h4>
+              <span>📍 ${n.zona} • Clic para ver en el mapa</span>
+            </div>
+          </article>
+        `;
+      }).join('');
     }
 
     function renderMapPins() {
-      const viewport = document.getElementById('mapViewport');
-      viewport.querySelectorAll('.map-pin').forEach(p => p.remove());
-      const filtered = activeCat === 'all' ? db.nodos : db.nodos.filter(n => n.categoria_id === activeCat);
+      const stage = document.getElementById('mapStage');
+      stage.querySelectorAll('.map-pin').forEach(p => p.remove());
+      const q = document.getElementById('globalSearch').value.toLowerCase();
+
+      const filtered = db.nodos.filter(n => {
+        const matchCat = activeCat === 'all' || n.categoria_id === activeCat;
+        const matchText = !q || n.titulo.toLowerCase().includes(q) || n.zona.toLowerCase().includes(q) || n.descripcion_corta.toLowerCase().includes(q);
+        return matchCat && matchText;
+      });
 
       filtered.forEach(node => {
         const cat = getCatInfo(node.categoria_id);
@@ -166,8 +492,8 @@
         pin.style.backgroundColor = cat.color;
         pin.title = `${node.titulo} (${node.zona})`;
         pin.textContent = cat.icono;
-        pin.onclick = () => selectNode(node.id);
-        viewport.appendChild(pin);
+        pin.onclick = (e) => { e.stopPropagation(); selectNode(node.id); };
+        stage.appendChild(pin);
       });
     }
 
@@ -180,52 +506,113 @@
       const stepsHtml = (node.guia_paso_a_paso || []).map(s => `<li>${s}</li>`).join('');
 
       document.getElementById('inspectorPanel').innerHTML = `
-        <img src="${node.imagen}" alt="${node.titulo}" class="inspector-img" onerror="this.style.display='none'" />
-        <div style="font-size:0.8rem; color:var(--neon-cyan); font-weight:700;">${cat.icono} ${cat.nombre} • 📍 ${node.zona}</div>
-        <h2 style="font-size:1.2rem;">${node.titulo}</h2>
+        <img src="${node.imagen || 'assets/mapa-leonida.jpg'}" alt="${node.titulo}" class="inspector-cover" onerror="this.style.display='none'" />
+        <div style="font-size:0.8rem; color:${cat.color}; font-weight:800;">${cat.icono} ${cat.nombre} • 📍 ${node.zona}</div>
+        <h3 style="font-size:1.2rem; font-weight:800;">${node.titulo}</h3>
         <p style="font-size:0.88rem; color:var(--text-muted);">${node.descripcion_corta}</p>
-        <div class="cond-grid">
+        <div class="meta-grid">
           <div><span>Horario</span><strong>${node.condiciones.horario}</strong></div>
           <div><span>Clima</span><strong>${node.condiciones.clima}</strong></div>
           <div><span>Requisito</span><strong>${node.condiciones.requisito_previo}</strong></div>
           <div><span>Recompensa</span><strong>${node.recompensa}</strong></div>
         </div>
         <div>
-          <strong style="font-size:0.85rem; display:block; margin-bottom:0.3rem;">Guía paso a paso:</strong>
+          <strong style="font-size:0.85rem; display:block; margin-bottom:0.35rem;">📋 Guía de activación:</strong>
           <ol class="steps-list">${stepsHtml}</ol>
         </div>
-        ${node.short_url ? `<a href="${node.short_url}" target="_blank" rel="noopener" class="btn btn-yt" style="justify-content:center; margin-top:auto;">▶ Ver clip relacionado</a>` : ''}
+        <a href="${node.short_url || 'https://www.youtube.com/@GTAVIWorld_es'}" target="_blank" rel="noopener" class="btn-clip">
+          ▶ Ver Clip / Short del Descubrimiento
+        </a>
       `;
     }
 
-    function renderCatalog() {
-      const q = document.getElementById('searchInput').value.toLowerCase();
+    function renderClipsGrid() {
+      const grid = document.getElementById('clipsGrid');
+      const q = document.getElementById('globalSearch').value.toLowerCase();
       const filtered = db.nodos.filter(n => {
         const matchCat = activeCat === 'all' || n.categoria_id === activeCat;
-        const matchText = n.titulo.toLowerCase().includes(q) || n.zona.toLowerCase().includes(q) || n.descripcion_corta.toLowerCase().includes(q);
+        const matchText = !q || n.titulo.toLowerCase().includes(q) || n.zona.toLowerCase().includes(q);
         return matchCat && matchText;
       });
 
-      document.getElementById('nodesGrid').innerHTML = filtered.map(n => {
-        const cat = getCatInfo(n.categoria_id);
-        return `
-          <article class="node-card" onclick="selectNode('${n.id}'); window.scrollTo({top: 0, behavior: 'smooth'});">
-            <div style="font-size:0.75rem; color:${cat.color}; font-weight:700;">${cat.icono} ${cat.nombre} • ${n.zona}</div>
-            <h4 style="margin:0.35rem 0;">${n.titulo}</h4>
-            <p style="font-size:0.83rem; color:var(--text-muted);">${n.descripcion_corta}</p>
-          </article>
-        `;
-      }).join('');
+      grid.innerHTML = filtered.map(n => `
+        <article class="clip-card">
+          <div class="clip-thumb">
+            <img src="${n.imagen || 'assets/hero-banner.jpg'}" alt="${n.titulo}" onerror="this.style.display='none'" />
+            <div class="play-badge">▶</div>
+          </div>
+          <div class="clip-body">
+            <span style="font-size:0.74rem; color:var(--neon-pink); font-weight:800;">📍 ${n.zona}</span>
+            <h4>${n.titulo}</h4>
+            <p>${n.descripcion_corta}</p>
+            <a href="${n.short_url || 'https://www.youtube.com/@GTAVIWorld_es'}" target="_blank" rel="noopener" class="clip-link">Ver en YouTube Shorts →</a>
+          </div>
+        </article>
+      `).join('');
     }
 
-    document.getElementById('mapViewport').addEventListener('dblclick', (e) => {
-      const rect = e.currentTarget.getBoundingClientRect();
+    // Lógica de Zoom y Arrastre en el Mapa
+    const viewport = document.getElementById('mapViewport');
+    const stage = document.getElementById('mapStage');
+
+    function applyTransform() {
+      stage.style.transform = `translate(${panX}px, ${panY}px) scale(${scale})`;
+      document.getElementById('zoomLabel').textContent = `Zoom: ${Math.round(scale * 100)}% • Arrastra para mover`;
+    }
+
+    function changeZoom(delta) {
+      scale = Math.min(3.5, Math.max(1, scale + delta));
+      if (scale === 1) { panX = 0; panY = 0; }
+      applyTransform();
+    }
+
+    function resetZoom() {
+      scale = 1; panX = 0; panY = 0;
+      applyTransform();
+    }
+
+    viewport.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      changeZoom(e.deltaY < 0 ? 0.2 : -0.2);
+    }, { passive: false });
+
+    viewport.addEventListener('mousedown', (e) => {
+      if (scale <= 1) return;
+      isDragging = true;
+      startX = e.clientX - panX;
+      startY = e.clientY - panY;
+    });
+
+    window.addEventListener('mousemove', (e) => {
+      if (!isDragging) return;
+      panX = e.clientX - startX;
+      panY = e.clientY - startY;
+      applyTransform();
+    });
+
+    window.addEventListener('mouseup', () => { isDragging = false; });
+
+    // Coordenadas exactas incluso con zoom activo
+    stage.addEventListener('dblclick', (e) => {
+      const rect = stage.getBoundingClientRect();
       const x = (((e.clientX - rect.left) / rect.width) * 100).toFixed(1);
       const y = (((e.clientY - rect.top) / rect.height) * 100).toFixed(1);
       document.getElementById('coordHelper').innerHTML = `<strong style="color:var(--neon-cyan);">Coordenadas: "x": ${x}, "y": ${y}</strong>`;
     });
 
-    document.getElementById('searchInput').addEventListener('input', renderCatalog);
+    // Buscador global y atajo Ctrl + K
+    document.getElementById('globalSearch').addEventListener('input', () => {
+      renderMapPins();
+      renderClipsGrid();
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        document.getElementById('globalSearch').focus();
+      }
+    });
+
     initApp();
   </script>
 </body>
