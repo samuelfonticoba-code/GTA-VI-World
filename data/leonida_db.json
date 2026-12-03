@@ -1,0 +1,31 @@
+{
+  "categorias": [
+    { "id": "easter-egg", "nombre": "Easter Eggs", "color": "#ff2a85", "icono": "🥚" },
+    { "id": "mision", "nombre": "Guía de Misiones", "color": "#00f0ff", "icono": "🎯" },
+    { "id": "evento", "nombre": "Eventos Aleatorios", "color": "#ffaa00", "icono": "⚡" },
+    { "id": "coleccionable", "nombre": "Objetos Ocultos", "color": "#a855f7", "icono": "💎" },
+    { "id": "mecanica", "nombre": "Mecánicas", "color": "#10b981", "icono": "⚙️" }
+  ],
+  "nodos": [
+    {
+      "id": "NODE-001",
+      "titulo": "Ejemplo inicial: Punto en la costa",
+      "categoria_id": "easter-egg",
+      "zona": "Zona Costera",
+      "coordenadas": { "x": 65.0, "y": 55.0 },
+      "imagen": "assets/mapa-leonida.jpg",
+      "condiciones": {
+        "horario": "Por confirmar",
+        "clima": "Por confirmar",
+        "requisito_previo": "Ninguno"
+      },
+      "descripcion_corta": "Primer registro de prueba para verificar que el mapa y el panel lateral cargan bien.",
+      "guia_paso_a_paso": [
+        "Reemplaza este texto por el paso 1 real cuando tengas el dato.",
+        "Agrega el paso 2 y ajusta las coordenadas x e y con doble clic en el mapa."
+      ],
+      "recompensa": "Por confirmar",
+      "short_url": "https://www.youtube.com/@GTAVIWorld_es"
+    }
+  ]
+}
