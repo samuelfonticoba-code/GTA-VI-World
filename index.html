@@ -371,11 +371,40 @@
       gap: 0.6rem;
     }
 
+    .map-search-wrap {
+      padding: 0.65rem 1.1rem;
+      border-bottom: 1px solid var(--border);
+      background: rgba(5, 13, 22, 0.35);
+      display: flex;
+      gap: 0.6rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .map-search-input {
+      flex: 1;
+      min-width: 220px;
+      padding: 0.5rem 0.85rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: #fff;
+      font-family: var(--font-body);
+      font-size: 0.84rem;
+      outline: none;
+    }
+    .map-search-input:focus { border-color: var(--accent); }
+    .total-badge {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
     .cat-pills { display: flex; flex-wrap: wrap; gap: 0.45rem; }
     .pill {
-      padding: 0.38rem 0.8rem;
+      padding: 0.36rem 0.75rem;
       border-radius: var(--radius-ui);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
       background: rgba(255, 255, 255, 0.06);
       color: var(--text-soft);
@@ -430,22 +459,22 @@
     .map-pin {
       position: absolute;
       transform: translate(-50%, -50%);
-      width: 19px;
-      height: 19px;
+      width: 18px;
+      height: 18px;
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.62rem;
+      font-size: 0.58rem;
       cursor: pointer;
       border: 1.5px solid #fff;
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
       z-index: 10;
-      transition: transform 0.22s var(--ease-smooth), box-shadow 0.22s var(--ease-smooth);
+      transition: transform 0.2s var(--ease-smooth), box-shadow 0.2s var(--ease-smooth);
     }
     .map-pin:hover,
     .map-pin.selected {
-      transform: translate(-50%, -50%) scale(1.4);
+      transform: translate(-50%, -50%) scale(1.45);
       z-index: 20;
       box-shadow: 0 0 12px #ffffff;
     }
@@ -455,8 +484,8 @@
       left: 14px;
       bottom: 14px;
       z-index: 25;
-      max-width: 390px;
-      background: rgba(6, 17, 28, 0.86);
+      max-width: 410px;
+      background: rgba(6, 17, 28, 0.88);
       backdrop-filter: blur(10px);
       border: 1px solid var(--accent);
       border-radius: var(--radius-ui);
@@ -521,6 +550,20 @@
       padding: 0.75rem 0.9rem;
       color: #ffffff;
       font-size: 0.84rem;
+    }
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+    .tag-chip {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border);
+      color: var(--text-soft);
     }
   </style>
 </head>
@@ -588,21 +631,21 @@
       </div>
 
       <div class="hero-cards">
-        <a href="#mapa-interactivo" onclick="setCategory('easter-egg')" class="glass-card zoom-hover">
-          <h3>Easter Eggs</h3>
-          <p>Puntos destacados en Leonida</p>
+        <a href="#mapa-interactivo" onclick="setCategory('hotel')" class="glass-card zoom-hover">
+          <h3>Hoteles y Alojamiento</h3>
+          <p>Explora puntos catalogados como hotel</p>
         </a>
-        <a href="#mapa-interactivo" onclick="setCategory('mision')" class="glass-card zoom-hover">
-          <h3>Puntos Clave</h3>
-          <p>Lugares registrados en el JSON</p>
+        <a href="#mapa-interactivo" onclick="setCategory('home')" class="glass-card zoom-hover">
+          <h3>Zonas Residenciales</h3>
+          <p>Condominios, viviendas y safehouses</p>
+        </a>
+        <a href="#mapa-interactivo" onclick="setCategory('shop')" class="glass-card zoom-hover">
+          <h3>Comercios y Tiendas</h3>
+          <p>Locales y establecimientos en Leonida</p>
         </a>
         <a href="#mapa-interactivo" onclick="setCategory('all')" class="glass-card zoom-hover">
-          <h3>Mapa</h3>
-          <p>Explora el mapa sobre fondo azul</p>
-        </a>
-        <a href="#resumen-zona" class="glass-card zoom-hover">
-          <h3>Ficha del Lugar</h3>
-          <p>Zona, referencia y etiquetas</p>
+          <h3>Todas las Localizaciones</h3>
+          <p>Ver todo el JSON unificado en el mapa</p>
         </a>
       </div>
     </section>
@@ -624,6 +667,17 @@
             </div>
           </div>
 
+          <div class="map-search-wrap">
+            <input
+              type="text"
+              id="nodeSearch"
+              class="map-search-input"
+              placeholder="Buscar por ID, nombre, zona, referencia real o etiqueta..."
+              oninput="setSearchQuery(this.value)"
+            />
+            <span class="total-badge" id="visibleCount">0 puntos</span>
+          </div>
+
           <div class="map-viewport" id="mapViewport">
             <div class="map-stage" id="mapStage">
               <img src="assets/mapa-leonida.jpg" alt="Mapa de Leonida" class="map-img"
@@ -634,13 +688,13 @@
           </div>
 
           <div class="map-bottom">
-            <span id="zoomLabel">Zoom: 100% • Fondo azul continuo</span>
-            <span id="coordHelper">Doble clic para ver coordenadas (X, Y)</span>
+            <span id="zoomLabel">Zoom: 100% • Fuente: landmarks_unificado_2.json</span>
+            <span id="coordHelper">Doble clic para ver coordenadas (%)</span>
           </div>
         </div>
 
         <aside class="inspector" id="resumen-zona">
-          <p style="color: var(--text-soft);">Cargando datos del JSON...</p>
+          <p style="color: var(--text-soft);">Cargando localizaciones desde landmarks_unificado_2.json...</p>
         </aside>
       </div>
     </section>
@@ -651,8 +705,32 @@
     let db = { categorias: [], nodos: [] };
     let activeChar = 'jason';
     let activeCat = 'all';
+    let searchQuery = '';
     let selectedNodeId = null;
     let scale = 1, panX = 0, panY = 0, isDragging = false, startX = 0, startY = 0;
+
+    // Si ya calibraste los límites reales del mapa de Leonida, puedes poner números aquí;
+    // si quedan en null, se autocalculan automáticamente con todos los nodos del JSON.
+    const FIXED_BOUNDS = {
+      minX: null,
+      maxX: null,
+      minY: null,
+      maxY: null
+    };
+
+    const CATEGORY_META = {
+      gas:       { nombre: 'Gasolineras',  color: '#f59e0b', icono: '⛽' },
+      food:      { nombre: 'Comida',       color: '#ef4444', icono: '🍔' },
+      shop:      { nombre: 'Tiendas',      color: '#a855f7', icono: '🛍️' },
+      hotel:     { nombre: 'Hoteles',      color: '#ff2e93', icono: '🏨' },
+      transport: { nombre: 'Transporte',   color: '#3b82f6', icono: '✈️' },
+      civic:     { nombre: 'Cívico',       color: '#6366f1', icono: '🏛️' },
+      sights:    { nombre: 'Puntos Clave', color: '#00d8ff', icono: '📍' },
+      outdoors:  { nombre: 'Exteriores',   color: '#22c55e', icono: '🌴' },
+      industry:  { nombre: 'Industria',    color: '#64748b', icono: '🏭' },
+      home:      { nombre: 'Residencial',  color: '#10b981', icono: '🏠' },
+      other:     { nombre: 'Otros',        color: '#facc15', icono: '✨' }
+    };
 
     const CHARACTER_META = {
       jason: {
@@ -705,154 +783,90 @@
       selectCharacter(activeChar === 'jason' ? 'lucia' : 'jason');
     }
 
-    async function initApp() {
-      document.getElementById('watermarkOne').innerHTML = CHARACTER_META.jason.wmOne;
-      document.getElementById('watermarkTwo').innerHTML = CHARACTER_META.jason.wmTwo;
-      document.getElementById('charModal').classList.remove('hidden');
+    function getMapBounds(rows) {
+      const xs = rows.map(r => r.rawX).filter(Number.isFinite);
+      const ys = rows.map(r => r.rawY).filter(Number.isFinite);
+      const calcMinX = xs.length ? Math.min(...xs) : 0;
+      const calcMaxX = xs.length ? Math.max(...xs) : 100;
+      const calcMinY = ys.length ? Math.min(...ys) : 0;
+      const calcMaxY = ys.length ? Math.max(...ys) : 100;
 
-      try {
-        const res = await fetch('data/leonida_db.json');
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        db = await res.json();
-        renderCategoryPills();
-        renderMapPins();
-        if (Array.isArray(db.nodos) && db.nodos.length > 0) {
-          selectNode(db.nodos[0].id);
-        }
-      } catch (err) {
-        document.getElementById('resumen-zona').innerHTML = `<p style="color:#ffffff;">Revisa la ruta data/leonida_db.json al publicar en GitHub Pages.</p>`;
-      }
+      return {
+        minX: FIXED_BOUNDS.minX ?? calcMinX,
+        maxX: FIXED_BOUNDS.maxX ?? calcMaxX,
+        minY: FIXED_BOUNDS.minY ?? calcMinY,
+        maxY: FIXED_BOUNDS.maxY ?? calcMaxY
+      };
     }
 
-    function getCatInfo(catId) {
-      return (db.categorias || []).find(c => c.id === catId) || { nombre: catId, color: '#00d8ff', icono: '📍' };
+    function projectToPercent(val, minVal, maxVal) {
+      const span = (maxVal - minVal) || 1;
+      // Si los datos ya vienen en rango 0..100 y sin límites fijos, respeta el margen suave
+      const pct = ((Number(val) - minVal) / span) * 90 + 5;
+      return Number(Math.min(98, Math.max(2, pct)).toFixed(2));
     }
 
-    function renderCategoryPills() {
-      const container = document.getElementById('catPills');
-      const nodos = db.nodos || [];
-      const allBtn = `<button type="button" class="pill zoom-hover ${activeCat === 'all' ? 'active' : ''}" onclick="setCategory('all')">Todos (${nodos.length})</button>`;
-      const catBtns = (db.categorias || []).map(c => {
-        const count = nodos.filter(n => n.categoria_id === c.id).length;
-        return `<button type="button" class="pill zoom-hover ${activeCat === c.id ? 'active' : ''}" onclick="setCategory('${c.id}')">${c.icono} ${c.nombre} (${count})</button>`;
-      }).join('');
-      container.innerHTML = allBtn + catBtns;
-    }
+    function normalizeUnifiedJson(raw) {
+      const fields = Array.isArray(raw.fields) && raw.fields.length
+        ? raw.fields
+        : ['id', 'name', 'area', 'x', 'y', 'category', 'realLife', 'tags', 'nameUncertain', 'flags'];
 
-    function setCategory(catId) {
-      activeCat = catId;
-      renderCategoryPills();
-      renderMapPins();
-    }
+      const rawCategories = Array.isArray(raw.categories) && raw.categories.length
+        ? raw.categories
+        : Object.keys(CATEGORY_META);
 
-    function showHoverCallout(node) {
-      const callout = document.getElementById('hoverCallout');
-      const meta = CHARACTER_META[activeChar];
-      callout.innerHTML = `
-        <strong>${node.titulo}</strong> — ${node.zona}: ${node.descripcion}<br/>
-        <span>${meta.colorMeaning}</span>
-      `;
-      callout.classList.add('visible');
-    }
+      const tagCatalog = Array.isArray(raw.tags) ? raw.tags : [];
+      const items = Array.isArray(raw.items) ? raw.items : [];
 
-    function hideHoverCallout() {
-      document.getElementById('hoverCallout').classList.remove('visible');
-    }
+      const decodedRows = items
+        .filter(row => Array.isArray(row) && row.length >= 5)
+        .map((row, index) => {
+          const entry = {};
+          fields.forEach((fieldName, idx) => {
+            entry[fieldName] = row[idx];
+          });
+          return {
+            index,
+            id: entry.id != null ? String(entry.id) : `L${index + 1}`,
+            name: entry.name != null ? String(entry.name).trim() : '',
+            area: entry.area != null ? String(entry.area).trim() : '',
+            rawX: Number(entry.x),
+            rawY: Number(entry.y),
+            categoryIdx: Number(entry.category),
+            realLife: entry.realLife != null ? String(entry.realLife).trim() : '',
+            tagIndices: Array.isArray(entry.tags) ? entry.tags : [],
+            nameUncertain: Boolean(entry.nameUncertain),
+            flags: entry.flags ?? 0
+          };
+        })
+        .filter(r => Number.isFinite(r.rawX) && Number.isFinite(r.rawY));
 
-    function renderMapPins() {
-      const stage = document.getElementById('mapStage');
-      stage.querySelectorAll('.map-pin').forEach(p => p.remove());
-      const nodos = db.nodos || [];
-      const filtered = activeCat === 'all' ? nodos : nodos.filter(n => n.categoria_id === activeCat);
+      const bounds = getMapBounds(decodedRows);
 
-      filtered.forEach(node => {
-        const cat = getCatInfo(node.categoria_id);
-        const pin = document.createElement('button');
-        pin.type = 'button';
-        pin.className = `map-pin ${node.id === selectedNodeId ? 'selected' : ''}`;
-        pin.style.left = `${node.coordenadas.x}%`;
-        pin.style.top = `${node.coordenadas.y}%`;
-        pin.style.backgroundColor = cat.color;
-        pin.textContent = cat.icono;
-
-        pin.onmouseenter = () => showHoverCallout(node);
-        pin.onmouseleave = () => hideHoverCallout();
-        pin.onclick = (e) => {
-          e.stopPropagation();
-          selectNode(node.id);
-          showHoverCallout(node);
+      const categorias = rawCategories.map(catKey => {
+        const keyStr = String(catKey);
+        const preset = CATEGORY_META[keyStr] || {
+          nombre: keyStr.charAt(0).toUpperCase() + keyStr.slice(1),
+          color: '#00d8ff',
+          icono: '📍'
         };
-        stage.appendChild(pin);
+        return {
+          id: keyStr,
+          nombre: preset.nombre,
+          color: preset.color,
+          icono: preset.icono
+        };
       });
-    }
 
-    function selectNode(nodeId) {
-      selectedNodeId = nodeId;
-      renderMapPins();
-      const node = (db.nodos || []).find(n => n.id === nodeId);
-      if (!node) return;
-      const cat = getCatInfo(node.categoria_id);
-      const meta = CHARACTER_META[activeChar];
-      const desc = node.descripcion || node.descripcion_corta || '';
+      const nodos = decodedRows.map(r => {
+        const catId = rawCategories[r.categoryIdx] || 'other';
+        const tags = r.tagIndices
+          .map(tIdx => tagCatalog[Number(tIdx)])
+          .filter(t => typeof t === 'string' && t.trim() !== '');
 
-      document.getElementById('resumen-zona').innerHTML = `
-        <img src="${node.imagen || 'assets/mapa-leonida.jpg'}" alt="${node.titulo}" class="inspector-cover" onerror="this.style.display='none'" />
-        <div style="font-size:0.8rem; color:var(--accent); font-weight:800;">${cat.icono} ${cat.nombre} • ${node.zona}</div>
-        <h3 style="font-size:1.5rem;">${node.titulo}</h3>
-        <p style="font-size:0.88rem; color:var(--text-soft);">${desc}</p>
-        <div class="color-note-white">${meta.colorMeaning}</div>
-        <div class="meta-grid">
-          <div><span>Horario</span><strong>${node.condiciones?.horario || 'No especificado'}</strong></div>
-          <div><span>Clima</span><strong>${node.condiciones?.clima || 'Variable'}</strong></div>
-          <div><span>Etiqueta / Tipo</span><strong>${node.condiciones?.requisito_previo || cat.nombre}</strong></div>
-          <div><span>Coordenadas</span><strong>${node.coordenadas.x}%, ${node.coordenadas.y}%</strong></div>
-        </div>
-      `;
-    }
+        const hasValidName = r.name !== '' && r.name !== '?';
+        const titulo = hasValidName
+          ? (r.nameUncertain ? `${r.name} (?)` : r.name)
+          : `Localización ${r.id}`;
 
-    const viewport = document.getElementById('mapViewport');
-    const stage = document.getElementById('mapStage');
-
-    function applyTransform() {
-      stage.style.transform = `translate(${panX}px, ${panY}px) scale(${scale})`;
-      document.getElementById('zoomLabel').textContent = `Zoom: ${Math.round(scale * 100)}% • Fondo azul continuo`;
-    }
-    function changeZoom(d) {
-      scale = Math.min(3.5, Math.max(1, scale + d));
-      if (scale === 1) { panX = 0; panY = 0; }
-      applyTransform();
-    }
-    function resetZoom() { scale = 1; panX = 0; panY = 0; applyTransform(); }
-
-    viewport.addEventListener('wheel', (e) => {
-      e.preventDefault();
-      changeZoom(e.deltaY < 0 ? 0.2 : -0.2);
-    }, { passive: false });
-
-    viewport.addEventListener('mousedown', (e) => {
-      if (scale <= 1) return;
-      isDragging = true;
-      startX = e.clientX - panX;
-      startY = e.clientY - panY;
-    });
-
-    window.addEventListener('mousemove', (e) => {
-      if (!isDragging) return;
-      panX = e.clientX - startX;
-      panY = e.clientY - startY;
-      applyTransform();
-    });
-
-    window.addEventListener('mouseup', () => { isDragging = false; });
-
-    stage.addEventListener('dblclick', (e) => {
-      const rect = stage.getBoundingClientRect();
-      const x = (((e.clientX - rect.left) / rect.width) * 100).toFixed(1);
-      const y = (((e.clientY - rect.top) / rect.height) * 100).toFixed(1);
-      document.getElementById('coordHelper').innerHTML = `<strong>Coordenadas: "x": ${x}, "y": ${y}</strong>`;
-    });
-
-    initApp();
-  </script>
-</body>
-</html>
+        const zona = r.area || 'Estado de Leonida';
